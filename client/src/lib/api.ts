@@ -1,0 +1,34 @@
+import axios, { AxiosError } from "axios";
+
+const baseURL =
+  import.meta.env.VITE_API_URL?.replace(/\/$/, "") || "http://localhost:3001/api";
+
+export const api = axios.create({
+  baseURL,
+  withCredentials: true,
+  headers: {
+    "Content-Type": "application/json",
+  },
+});
+
+export function getApiErrorMessage(error: unknown, fallback = "Something went wrong"): string {
+  if (axios.isAxiosError(error)) {
+    const axiosErr = error as AxiosError<{
+      error?: string;
+      message?: string;
+      details?: Array<{ field?: string; message?: string }>;
+    }>;
+    const data = axiosErr.response?.data;
+    if (data?.details?.length) {
+      return data.details
+        .map((d) => (d.field ? `${d.field}: ${d.message}` : d.message))
+        .filter(Boolean)
+        .join(" | ");
+    }
+    if (data?.error) return data.error;
+    if (data?.message) return data.message;
+    if (axiosErr.message) return axiosErr.message;
+  }
+  if (error instanceof Error) return error.message;
+  return fallback;
+}
