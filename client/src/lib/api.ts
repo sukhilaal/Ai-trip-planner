@@ -1,7 +1,8 @@
 import axios, { AxiosError } from "axios";
 
 const baseURL =
-  import.meta.env.VITE_API_URL?.replace(/\/$/, "") || "http://localhost:3001/api";
+  import.meta.env.VITE_API_URL?.replace(/\/$/, "") ||
+  (import.meta.env.PROD ? "/api" : "http://localhost:3001/api");
 
 export const api = axios.create({
   baseURL,
