@@ -386,7 +386,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* ================= EASY STEPS — FLIGHT-REVEALED GLASS PILLS ================= */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#FAF9F5] via-[#ebf4f4] to-[#FAF9F5] px-4 py-20 sm:px-6">
+      <section className="relative overflow-x-clip bg-gradient-to-b from-[#FAF9F5] via-[#ebf4f4] to-[#FAF9F5] px-4 py-20 dark:from-[#071b1e] dark:via-[#0b2a2e] dark:to-[#071b1e] sm:px-6">
         <div className="mx-auto max-w-6xl">
           <motion.div
             initial="hidden"
@@ -467,16 +467,16 @@ export const LandingPage: React.FC = () => {
               {steps.map((step) => (
                 <div
                   key={step.num}
-                  className="flex items-center gap-4 rounded-full border border-[#0E4D52]/15 bg-white/55 px-6 py-5 shadow-[0_14px_38px_rgba(14,77,82,0.1)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:bg-white/75 hover:shadow-[0_18px_46px_rgba(14,77,82,0.16)]"
+                  className="flex items-center gap-4 rounded-full border border-[#0E4D52]/15 bg-white/70 px-6 py-5 shadow-[0_14px_38px_rgba(14,77,82,0.1)] backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:bg-white/90 hover:shadow-[0_18px_46px_rgba(14,77,82,0.16)] dark:border-white/15 dark:bg-[#0E4D52]/80 dark:hover:bg-[#135d63]/90"
                 >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0E4D52]/90 font-display text-2xl text-white shadow-md">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0E4D52] font-display text-2xl text-white shadow-md dark:bg-[#F5A623] dark:text-[#083438]">
                     {step.num}
                   </span>
                   <div className="min-w-0">
-                    <h3 className="font-sans text-base font-bold text-[#0E4D52]">
+                    <h3 className="font-sans text-base font-bold text-[#0E4D52] dark:text-white">
                       {step.title}
                     </h3>
-                    <p className="mt-0.5 text-xs leading-relaxed text-[#0E4D52]/75">
+                    <p className="mt-0.5 text-xs leading-relaxed text-[#0E4D52]/75 dark:text-white/80">
                       {step.desc}
                     </p>
                   </div>
@@ -490,7 +490,7 @@ export const LandingPage: React.FC = () => {
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
             variants={fadeUp}
-            className="mt-12 flex flex-col items-center justify-between gap-4 rounded-full bg-[#F5A623] px-9 py-5 text-[#0E4D52] shadow-lg sm:flex-row"
+            className="on-light-bg mt-12 flex flex-col items-center justify-between gap-4 rounded-[2.25rem] bg-[#F5A623] px-7 py-6 text-center text-[#0E4D52] shadow-lg sm:flex-row sm:rounded-full sm:px-9 sm:py-5 sm:text-left"
           >
             <p className="font-display text-2xl text-[#0E4D52] sm:text-3xl">
               Curated Tours and Custom Trips, Globally
@@ -498,7 +498,7 @@ export const LandingPage: React.FC = () => {
             <span className="btn-red-beam shrink-0">
               <Link
                 to="/guides"
-                className="inline-flex h-10 items-center bg-white/95 px-6 text-sm font-bold text-[#0E4D52]"
+                className="inline-flex h-10 items-center bg-white px-6 text-sm font-bold text-[#0E4D52]"
               >
                 Discover More
               </Link>
@@ -562,10 +562,10 @@ export const LandingPage: React.FC = () => {
                 "url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=80')",
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FAF9F5]/95 via-[#e9f2f2]/80 to-[#0E4D52]/55" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FAF9F5]/95 via-[#e9f2f2]/80 to-[#0E4D52]/55 dark:from-[#071b1e]/95 dark:via-[#0b2a2e]/85 dark:to-[#071b1e]/90" />
 
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-            <h2 className="text-center font-display text-4xl text-[#0E4D52] sm:text-5xl">
+            <h2 className="text-center font-display text-4xl text-[#0E4D52] dark:text-white sm:text-5xl">
               Price For Travel The World
             </h2>
 
