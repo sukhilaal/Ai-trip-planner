@@ -1,16 +1,16 @@
 import React, { useState } from "react";
-import { CheckCircle2, Loader2, Shield, User } from "lucide-react";
-import { CoinIcon } from "@/components/CoinIcon";
+import { useNavigate } from "react-router-dom";
+import { CheckCircle2, Loader2, LogOut, Shield, User } from "lucide-react";
 import { api, getApiErrorMessage } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import { formatDate } from "@/lib/utils";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { CoinIcon } from "@/components/CoinIcon";
 
 export const ProfilePage: React.FC = () => {
-  const { user, refreshUser } = useAuth();
+  const { user, refreshUser, logout } = useAuth();
+  const navigate = useNavigate();
   const [name, setName] = useState(user?.name || "");
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
@@ -34,81 +34,111 @@ export const ProfilePage: React.FC = () => {
     }
   };
 
-  return (
-    <div className="mx-auto max-w-2xl space-y-6 px-4 py-8 sm:px-6">
-      <h1 className="text-3xl font-bold">My Profile</h1>
+  const handleSignOut = async () => {
+    await logout();
+    navigate("/");
+  };
 
-      <Card>
-        <CardHeader>
-          <div className="flex items-center gap-4">
-            {user.photoURL ? (
-              <img
-                src={user.photoURL}
-                alt={user.name || "User"}
-                className="h-16 w-16 rounded-full object-cover ring-2 ring-primary/20"
-              />
-            ) : (
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <User className="h-8 w-8" />
-              </div>
-            )}
-            <div>
-              <CardTitle>{user.name || "Traveler"}</CardTitle>
-              <CardDescription>{user.email}</CardDescription>
-              <div className="mt-2 flex flex-wrap gap-2">
-                <Badge variant={user.role === "ADMIN" ? "accent" : "default"}>
-                  <Shield className="mr-1 h-3 w-3" />
-                  {user.role}
-                </Badge>
-                <Badge className="bg-[#F5A623]/15 text-[#0E4D52]">
-                  <CoinIcon className="mr-1 h-3.5 w-3.5 text-[#F5A623]" />
-                  {user.coinBalance} coins
-                </Badge>
-              </div>
+  return (
+    <div className="mx-auto max-w-2xl space-y-6 px-4 py-10 sm:px-6">
+      <h1 className="font-display text-4xl text-[#0E4D52] sm:text-5xl">
+        My Profile
+      </h1>
+
+      <div className="glass-card-light rounded-[2.25rem] p-6 sm:p-8">
+        <div className="flex flex-wrap items-center gap-4 border-b border-[#0E4D52]/10 pb-6">
+          {user.photoURL ? (
+            <img
+              src={user.photoURL}
+              alt={user.name || "User"}
+              className="h-16 w-16 rounded-full object-cover ring-2 ring-[#F5A623]/50"
+            />
+          ) : (
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#0E4D52]/10 text-[#0E4D52]">
+              <User className="h-8 w-8" />
+            </div>
+          )}
+          <div className="min-w-0 flex-1">
+            <h2 className="truncate font-sans text-xl font-bold text-[#0E4D52]">
+              {user.name || "Traveler"}
+            </h2>
+            <p className="truncate text-sm text-[#0E4D52]/70">{user.email}</p>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              <Badge className="bg-[#0E4D52] text-white">
+                <Shield className="mr-1 h-3 w-3" />
+                {user.role}
+              </Badge>
+              <Badge className="bg-[#F5A623]/20 text-[#0E4D52]">
+                <CoinIcon className="mr-1 h-3.5 w-3.5 text-[#0E4D52]" />
+                {user.coinBalance} coins
+              </Badge>
             </div>
           </div>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSave} className="space-y-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="fullName">Full Name</Label>
-              <Input
-                id="fullName"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-                minLength={2}
-              />
-            </div>
+        </div>
 
-            <div className="grid gap-4 rounded-xl bg-muted/50 p-4 text-sm sm:grid-cols-2">
-              <div>
-                <p className="text-xs text-muted-foreground">Member Since</p>
-                <p className="font-medium">{formatDate(user.createdAt)}</p>
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground">Last Login</p>
-                <p className="font-medium">
-                  {user.lastLoginAt ? formatDate(user.lastLoginAt) : "Today"}
-                </p>
-              </div>
-            </div>
+        <form onSubmit={handleSave} className="mt-6 space-y-5">
+          <div className="space-y-1.5">
+            <Label htmlFor="fullName" className="text-[#0E4D52]">
+              Full Name
+            </Label>
+            <Input
+              id="fullName"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+              minLength={2}
+              className="h-11 rounded-full bg-white/80 px-4"
+            />
+          </div>
 
-            {msg && (
-              <p className="flex items-center gap-1.5 text-sm text-emerald-700">
-                <CheckCircle2 className="h-4 w-4" />
-                {msg}
+          <div className="grid gap-4 rounded-2xl bg-[#0E4D52]/5 p-4 text-sm sm:grid-cols-2">
+            <div>
+              <p className="text-xs text-[#0E4D52]/60">Member Since</p>
+              <p className="font-semibold text-[#0E4D52]">
+                {formatDate(user.createdAt)}
               </p>
-            )}
-            {error && <p className="text-sm text-destructive">{error}</p>}
+            </div>
+            <div>
+              <p className="text-xs text-[#0E4D52]/60">Last Login</p>
+              <p className="font-semibold text-[#0E4D52]">
+                {user.lastLoginAt ? formatDate(user.lastLoginAt) : "Today"}
+              </p>
+            </div>
+          </div>
 
-            <Button type="submit" disabled={saving}>
-              {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-              Save Changes
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
+          {msg && (
+            <p className="flex items-center gap-1.5 text-sm font-medium text-emerald-700">
+              <CheckCircle2 className="h-4 w-4" />
+              {msg}
+            </p>
+          )}
+          {error && <p className="text-sm text-destructive">{error}</p>}
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <span className="btn-red-beam">
+              <button
+                type="submit"
+                disabled={saving}
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-[#0E4D52] px-7 text-sm font-bold text-white transition hover:bg-[#15686F] disabled:opacity-60"
+              >
+                {saving && <Loader2 className="h-4 w-4 animate-spin" />}
+                Save Changes
+              </button>
+            </span>
+
+            <span className="btn-red-beam">
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="inline-flex h-11 items-center gap-2 rounded-full border border-red-300 bg-red-50 px-6 text-sm font-bold text-red-700 transition hover:bg-red-100"
+              >
+                <LogOut className="h-4 w-4" />
+                Sign Out
+              </button>
+            </span>
+          </div>
+        </form>
+      </div>
     </div>
   );
 };
