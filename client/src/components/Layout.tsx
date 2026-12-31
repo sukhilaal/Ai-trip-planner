@@ -79,8 +79,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     <div className="flex min-h-screen flex-col bg-[#FAF9F5]">
       {/* Floating curvy transparent frosted-glass navbar */}
       <div className="sticky top-0 z-50 px-3 pt-3 sm:px-6">
-        <header className="mx-auto h-16 max-w-7xl rounded-full border border-white/25 bg-gradient-to-r from-[#0E4D52]/80 via-[#15595d]/75 to-[#3d6852]/75 text-white shadow-[0_12px_36px_rgba(8,52,56,0.26)] backdrop-blur-2xl">
-          <div className="flex h-full items-center justify-between gap-4 px-5 sm:px-6">
+        <header className="mx-auto h-16 max-w-7xl rounded-full border border-white/25 bg-gradient-to-r from-[#0E4D52]/80 via-[#15595d]/75 to-[#3d6852]/75 text-white shadow-[0_12px_36px_rgba(8,52,56,0.26)] backdrop-blur-xl">
+          <div className="flex h-full items-center justify-between gap-2 px-4 lg:gap-4 lg:px-6">
           <Link to="/" className="flex shrink-0 items-center">
             <AnimatedGlobeLogo size={36} showWordmark />
           </Link>
@@ -94,7 +94,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                     key={item.to}
                     to={item.to}
                     className={cn(
-                      "relative flex h-9 items-center whitespace-nowrap rounded-full border border-transparent px-4 text-sm font-medium transition-colors duration-200",
+                      "relative flex h-9 items-center whitespace-nowrap rounded-full border border-transparent px-2.5 text-xs font-medium transition-colors duration-200 lg:px-3.5 lg:text-sm",
                       active ? "text-white" : "text-white/75 hover:text-white"
                     )}
                   >
@@ -155,20 +155,21 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 </Link>
                 <Link
                   to="/profile"
-                  className="flex h-9 items-center gap-2 rounded-full border border-white/15 bg-white/10 px-2.5 pr-3 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/20"
+                  className="flex h-9 items-center gap-2 rounded-full border border-white/15 bg-white/10 p-1 pr-1 xl:pr-3 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/20"
+                  title={user.name || user.email}
                 >
                   {user.photoURL ? (
                     <img
                       src={user.photoURL}
                       alt={user.name || "Profile"}
-                      className="h-6 w-6 rounded-full object-cover ring-1 ring-white/40"
+                      className="h-7 w-7 rounded-full object-cover ring-1 ring-white/40"
                     />
                   ) : (
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/15 text-white">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-white">
                       <User className="h-3.5 w-3.5" />
                     </span>
                   )}
-                  <span className="max-w-[100px] truncate">
+                  <span className="hidden max-w-[90px] truncate xl:inline">
                     {user.name || user.email.split("@")[0]}
                   </span>
                 </Link>

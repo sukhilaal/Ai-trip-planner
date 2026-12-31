@@ -9,11 +9,11 @@
 <p align="center">
   <a href="https://trip-ai-planner.vercel.app"><strong>Live Demo »</strong></a>
   ·
-  <a href="https://github.com/sukhilaal/trip-ai/blob/main/ARCHITECTURE.md">Architecture</a>
+  <a href="https://github.com/sukhilaal/Ai-trip-planner/blob/main/ARCHITECTURE.md">Architecture</a>
   ·
-  <a href="https://github.com/sukhilaal/trip-ai/blob/main/API_DOCUMENTATION.md">API Docs</a>
+  <a href="https://github.com/sukhilaal/Ai-trip-planner/blob/main/API_DOCUMENTATION.md">API Docs</a>
   ·
-  <a href="https://github.com/sukhilaal/trip-ai/blob/main/DATABASE_SCHEMA.md">Database Schema</a>
+  <a href="https://github.com/sukhilaal/Ai-trip-planner/blob/main/DATABASE_SCHEMA.md">Database Schema</a>
 </p>
 
 <p align="center">
