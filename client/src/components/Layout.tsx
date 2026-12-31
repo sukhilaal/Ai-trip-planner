@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import {
   Compass,
   LayoutDashboard,
@@ -33,7 +33,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    if (window.scrollY > 0) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
     setMobileOpen(false);
   }, [location.pathname]);
 
@@ -62,46 +64,53 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             <AnimatedGlobeLogo size={36} showWordmark />
           </Link>
 
-          <nav className="hidden h-full items-center gap-1 md:flex">
-            {visibleNav.map((item) => {
-              const active = isRouteActive(item.to);
-              return (
+          <LayoutGroup id="main-nav">
+            <nav className="hidden h-full items-center gap-1 md:flex">
+              {visibleNav.map((item) => {
+                const active = isRouteActive(item.to);
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    className={cn(
+                      "relative flex h-9 items-center whitespace-nowrap rounded-full border border-transparent px-4 text-sm font-medium transition-colors duration-200",
+                      active ? "text-white" : "text-white/75 hover:text-white"
+                    )}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="activeNavPill"
+                        transition={{
+                          type: "tween",
+                          duration: 0.22,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        style={{ willChange: "transform" }}
+                        className="pointer-events-none absolute -inset-[1px] -z-10 rounded-full border border-white/30 bg-white/15 shadow-[0_0_16px_rgba(255,255,255,0.12)]"
+                      />
+                    )}
+                    <span className="relative z-10">{item.label}</span>
+                  </NavLink>
+                );
+              })}
+              {user?.role === "ADMIN" && (
                 <NavLink
-                  key={item.to}
-                  to={item.to}
-                  className={cn(
-                    "relative whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200",
-                    active ? "text-white" : "text-white/75 hover:text-white"
-                  )}
+                  to="/admin"
+                  className={({ isActive }) =>
+                    cn(
+                      "relative inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition-colors",
+                      isActive
+                        ? "border border-white/30 bg-white/20 text-white"
+                        : "text-[#FDE68A] hover:bg-white/10"
+                    )
+                  }
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="activeNavPill"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 -z-10 rounded-full border border-white/30 bg-white/15 shadow-[0_0_20px_rgba(255,255,255,0.14)] backdrop-blur-md"
-                    />
-                  )}
-                  {item.label}
+                  <ShieldCheck className="h-4 w-4" />
+                  Admin
                 </NavLink>
-              );
-            })}
-            {user?.role === "ADMIN" && (
-              <NavLink
-                to="/admin"
-                className={({ isActive }) =>
-                  cn(
-                    "relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
-                    isActive
-                      ? "border border-white/30 bg-white/20 text-white"
-                      : "text-[#FDE68A] hover:bg-white/10"
-                  )
-                }
-              >
-                <ShieldCheck className="h-4 w-4" />
-                Admin
-              </NavLink>
-            )}
-          </nav>
+              )}
+            </nav>
+          </LayoutGroup>
 
           <div className="hidden shrink-0 items-center gap-2.5 md:flex">
             {user ? (
@@ -228,18 +237,15 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         </AnimatePresence>
       </header>
 
-      <main className="flex-1">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {children}
-          </motion.div>
-        </AnimatePresence>
+      <main className="min-h-[calc(100vh-4rem)] flex-1">
+        <motion.div
+          key={location.pathname}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.18, ease: "easeOut" }}
+        >
+          {children}
+        </motion.div>
       </main>
 
       <footer className="relative overflow-hidden bg-[#0E4D52] text-white">
