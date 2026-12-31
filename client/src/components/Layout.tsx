@@ -57,9 +57,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FAF9F5]">
-      {/* Always-visible transparent frosted-glass deep teal navbar */}
-      <header className="sticky top-0 z-50 h-16 border-b border-white/20 bg-[#0E4D52]/75 text-white shadow-[0_10px_34px_rgba(8,52,56,0.24)] backdrop-blur-2xl supports-[backdrop-filter]:bg-[#0E4D52]/65">
-        <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      {/* Floating curvy transparent frosted-glass navbar */}
+      <div className="sticky top-0 z-50 px-3 pt-3 sm:px-6">
+        <header className="mx-auto h-16 max-w-7xl rounded-full border border-white/25 bg-gradient-to-r from-[#0E4D52]/80 via-[#15595d]/75 to-[#3d6852]/75 text-white shadow-[0_12px_36px_rgba(8,52,56,0.26)] backdrop-blur-2xl">
+          <div className="flex h-full items-center justify-between gap-4 px-5 sm:px-6">
           <Link to="/" className="flex shrink-0 items-center">
             <AnimatedGlobeLogo size={36} showWordmark />
           </Link>
@@ -235,7 +236,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             </motion.div>
           )}
         </AnimatePresence>
-      </header>
+        </header>
+      </div>
 
       <main className="min-h-[calc(100vh-4rem)] flex-1">
         <motion.div

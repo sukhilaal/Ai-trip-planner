@@ -390,47 +390,67 @@ export const LandingPage: React.FC = () => {
             </h2>
           </motion.div>
 
-          {/* Animated flight path & plane revealing the 3 transparent glass pills */}
-          <div className="relative mt-14">
-            {/* Dashed flight track */}
-            <div className="pointer-events-none absolute left-0 right-0 top-1/2 hidden h-[2px] -translate-y-1/2 border-t-2 border-dashed border-[#0E4D52]/25 md:block" />
-
-            {/* Flying plane sweeping left-to-right across the pills */}
+          {/* Logo-style straight-flying plane + undulating hot-air waves revealing all 3 glass pills */}
+          <div className="relative mt-14 overflow-x-clip py-2">
+            {/* Plane + animated wave exhaust sweeping across & revealing the pills */}
             <motion.div
               className="pointer-events-none absolute left-0 top-1/2 z-20 hidden -translate-y-1/2 md:block"
               initial={{ x: "-6%", opacity: 0 }}
-              whileInView={{ x: "104%", opacity: [0, 1, 1, 0] }}
+              whileInView={{ x: "105%", opacity: [0, 1, 1, 0] }}
               viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 2.4, ease: "easeInOut" }}
             >
               <div className="flex items-center">
-                <svg viewBox="0 0 60 16" className="mr-[-4px] h-4 w-16" fill="none">
-                  <path
-                    d="M0 8 Q10 2 20 8 T40 8 T60 8"
+                <svg viewBox="0 0 90 22" className="mr-[-4px] h-6 w-24 overflow-visible" fill="none">
+                  <motion.path
+                    d="M0 11 Q11 2 22 11 T44 11 T66 11 T90 11"
                     stroke="#F5A623"
-                    strokeWidth="2.5"
+                    strokeWidth="2.8"
                     strokeLinecap="round"
+                    animate={{
+                      d: [
+                        "M0 11 Q11 2 22 11 T44 11 T66 11 T90 11",
+                        "M0 11 Q11 20 22 11 T44 11 T66 11 T90 11",
+                        "M0 11 Q11 2 22 11 T44 11 T66 11 T90 11",
+                      ],
+                    }}
+                    transition={{ duration: 0.65, repeat: Infinity, ease: "easeInOut" }}
+                  />
+                  <motion.path
+                    d="M6 15 Q16 7 26 15 T46 15 T68 13 T90 11.5"
+                    stroke="#0E4D52"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    opacity="0.45"
+                    animate={{
+                      d: [
+                        "M6 15 Q16 7 26 15 T46 15 T68 13 T90 11.5",
+                        "M6 7 Q16 15 26 7 T46 7 T68 9 T90 10.5",
+                        "M6 15 Q16 7 26 15 T46 15 T68 13 T90 11.5",
+                      ],
+                    }}
+                    transition={{ duration: 0.55, repeat: Infinity, ease: "easeInOut" }}
                   />
                 </svg>
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0E4D52] text-white shadow-lg">
-                  <Plane className="h-5 w-5 rotate-45" />
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0E4D52] text-white shadow-[0_0_24px_rgba(245,166,35,0.6)]">
+                  <svg viewBox="0 0 24 24" className="h-5 w-5 rotate-90" fill="currentColor">
+                    <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+                  </svg>
                 </span>
               </div>
             </motion.div>
 
-            {/* 3 Transparent Frosted-Glass Pill Cards */}
-            <div className="relative z-10 grid gap-5 md:grid-cols-3">
-              {steps.map((step, i) => (
-                <motion.div
+            {/* Clip-path synchronized reveal of all 3 transparent glass pills */}
+            <motion.div
+              className="relative z-10 grid gap-5 md:grid-cols-3"
+              initial={{ clipPath: "inset(0 100% 0 0)" }}
+              whileInView={{ clipPath: "inset(0 0% 0 0)" }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 2.2, ease: "easeInOut" }}
+            >
+              {steps.map((step) => (
+                <div
                   key={step.num}
-                  initial={{ opacity: 0, scale: 0.9, y: 12 }}
-                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{
-                    duration: 0.55,
-                    delay: 0.3 + i * 0.45,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
                   className="flex items-center gap-4 rounded-full border border-[#0E4D52]/15 bg-white/55 px-6 py-5 shadow-[0_14px_38px_rgba(14,77,82,0.1)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:bg-white/75 hover:shadow-[0_18px_46px_rgba(14,77,82,0.16)]"
                 >
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0E4D52]/90 font-display text-2xl text-white shadow-md">
@@ -444,9 +464,9 @@ export const LandingPage: React.FC = () => {
                       {step.desc}
                     </p>
                   </div>
-                </motion.div>
+                </div>
               ))}
-            </div>
+            </motion.div>
           </div>
 
           <motion.div
