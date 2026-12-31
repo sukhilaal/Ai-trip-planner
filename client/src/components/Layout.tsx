@@ -57,8 +57,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FAF9F5]">
-      {/* Always-visible frosted deep ocean teal navbar */}
-      <header className="sticky top-0 z-50 h-16 border-b border-white/15 bg-[#0E4D52] text-white shadow-[0_8px_30px_rgba(8,52,56,0.28)] backdrop-blur-xl">
+      {/* Always-visible transparent frosted-glass deep teal navbar */}
+      <header className="sticky top-0 z-50 h-16 border-b border-white/20 bg-[#0E4D52]/75 text-white shadow-[0_10px_34px_rgba(8,52,56,0.24)] backdrop-blur-2xl supports-[backdrop-filter]:bg-[#0E4D52]/65">
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <Link to="/" className="flex shrink-0 items-center">
             <AnimatedGlobeLogo size={36} showWordmark />
