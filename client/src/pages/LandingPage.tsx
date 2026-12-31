@@ -483,15 +483,15 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* ================= TRENDING DESTINATIONS ================= */}
-      <section className="bg-white py-20">
+      <section className="relative overflow-hidden bg-[#0E4D52] py-20 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <h2 className="font-display text-4xl text-[#0E4D52] sm:text-5xl">
+            <h2 className="font-display text-4xl text-white sm:text-5xl">
               Trending Destinations
             </h2>
             <Link
               to="/guides"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0E4D52] transition hover:text-[#F5A623]"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-white/90 transition hover:text-[#F5A623]"
             >
               View all <ArrowRight className="h-4 w-4" />
             </Link>
