@@ -28,14 +28,14 @@ export const RunwaySplash: React.FC<RunwaySplashProps> = ({ onFinish }) => {
       }
     }, 60);
 
-    // Slight deliberate hold so users clearly see the full reveal & credit
+    // Deliberate smooth hold so the slower plane & full reveal are clearly visible
     const exitTimer = setTimeout(() => {
       setVisible(false);
-    }, 3400);
+    }, 4500);
 
     const doneTimer = setTimeout(() => {
       onFinish();
-    }, 4050);
+    }, 5150);
 
     return () => {
       clearInterval(typeTimer);
@@ -103,20 +103,22 @@ export const RunwaySplash: React.FC<RunwaySplashProps> = ({ onFinish }) => {
               className="pointer-events-none relative z-10 flex items-center justify-center py-6"
               initial={{ clipPath: "inset(0 100% 0 0)" }}
               animate={{ clipPath: "inset(0 0% 0 0)" }}
-              transition={{ duration: 2.3, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 3.4, delay: 0.35, ease: "linear" }}
             >
               <span className="select-none font-display text-6xl font-extrabold tracking-[0.2em] text-[#F3EBC8] drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)] sm:text-8xl">
                 TRIP AI
               </span>
             </motion.div>
 
-            {/* Top-down commercial airplane matching user's exact reference */}
-            <motion.div
-              className="pointer-events-none absolute left-0 top-1/2 z-20 flex -translate-y-1/2 items-center"
-              initial={{ x: "-38%" }}
-              animate={{ x: "118vw" }}
-              transition={{ duration: 2.8, delay: 0.1, ease: [0.3, 0.05, 0.25, 1] }}
-            >
+            {/* Outer vertical-center wrapper so Framer x-transform never overwrites translateY */}
+            <div className="pointer-events-none absolute inset-0 z-20 flex items-center">
+              <motion.div
+                className="flex items-center"
+                style={{ willChange: "transform" }}
+                initial={{ x: "-320px" }}
+                animate={{ x: "110vw" }}
+                transition={{ duration: 4.1, delay: 0.1, ease: "linear" }}
+              >
               {/* Dual animated hot-air jet exhaust wind waves */}
               <svg
                 viewBox="0 0 110 80"
@@ -211,7 +213,8 @@ export const RunwaySplash: React.FC<RunwaySplashProps> = ({ onFinish }) => {
                 <path d="M174 83 L188 85 L186 89 L174 88 Z" fill="#1e293b" />
                 <path d="M174 97 L188 95 L186 91 L174 92 Z" fill="#1e293b" />
               </svg>
-            </motion.div>
+              </motion.div>
+            </div>
           </div>
 
           {/* Water-filled capsule with layered depth: back wave → text → translucent front wave */}
