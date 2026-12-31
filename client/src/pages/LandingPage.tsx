@@ -142,8 +142,11 @@ export const LandingPage: React.FC = () => {
         >
           {/* Clipped background layers so dropdowns can overflow smoothly */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2.75rem]">
-            {/* Lighthouse looping video behind the LEFT teal text side only */}
-            <div className="absolute inset-y-0 left-0 w-full md:w-[64%]">
+            {/* Lighthouse looping video behind the LEFT teal text side only (GPU-promoted for silky Brave scroll) */}
+            <div
+              className="absolute inset-y-0 left-0 w-full md:w-[64%]"
+              style={{ transform: "translateZ(0)", willChange: "transform" }}
+            >
               <video
                 src="/hero-lighthouse.mp4"
                 autoPlay
@@ -162,8 +165,8 @@ export const LandingPage: React.FC = () => {
               className="absolute inset-y-0 right-0 hidden w-[46%] rounded-l-[5rem] bg-[#F5A623] md:block"
               style={{ clipPath: "ellipse(105% 120% at 100% 50%)" }}
             />
-            <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#2fa4ab]/30 blur-3xl" />
-            <div className="absolute bottom-0 right-24 h-72 w-72 rounded-full bg-[#FDE68A]/30 blur-3xl" />
+            <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#2fa4ab]/25 blur-2xl" />
+            <div className="absolute bottom-0 right-24 h-72 w-72 rounded-full bg-[#FDE68A]/25 blur-2xl" />
           </div>
 
           <div className="relative grid items-center gap-10 px-6 pb-8 pt-12 sm:px-10 md:grid-cols-12 md:pb-10 md:pt-14">
