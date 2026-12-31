@@ -110,7 +110,7 @@ export const LoginPage: React.FC = () => {
 
           <p className="flex items-center justify-center gap-1.5 pt-2 text-xs text-muted-foreground">
             <ShieldCheck className="h-3.5 w-3.5" />
-            Protected by HTTP-only session cookies & Firebase verification.
+            Secured with Google Sign-In.
           </p>
         </CardContent>
       </Card>

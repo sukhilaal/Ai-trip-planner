@@ -24,6 +24,11 @@
     --radius: 0.75rem;
   }
 
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+
   * {
     @apply border-border;
   }
@@ -35,6 +40,10 @@
 
   h1, h2, h3, h4 {
     @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-primary/15 text-primary;
   }
 }
 

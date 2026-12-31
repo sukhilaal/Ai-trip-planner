@@ -214,7 +214,7 @@ export const BuyCoinsPage: React.FC = () => {
       <div className="flex flex-col items-center justify-center gap-2 text-center text-xs text-muted-foreground">
         <p className="flex items-center gap-1.5">
           <ShieldCheck className="h-4 w-4 text-primary" />
-          Protected by Razorpay HMAC-SHA256 verification & idempotent wallet ledger.
+          Secured by Razorpay Checkout.
         </p>
         {user && (
           <Link to="/transactions" className="text-primary underline-offset-4 hover:underline">

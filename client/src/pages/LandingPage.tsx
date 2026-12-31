@@ -1,46 +1,43 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   Compass,
-  CreditCard,
   Image as ImageIcon,
   MapPin,
   PieChart,
   Route,
-  Sparkles,
-  Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/context/AuthContext";
 
-const agents = [
+const features = [
   {
     icon: Compass,
-    title: "Research Agent",
-    desc: "Curates top attractions, local food, seasonal considerations, and practical tips for your exact destination.",
+    title: "Smart Research",
+    desc: "Discover top sights, hidden local gems, authentic food spots, and seasonal advice for your dates.",
   },
   {
     icon: Route,
-    title: "Itinerary Agent",
-    desc: "Structures realistic morning, afternoon, and evening schedules organized logically by day.",
+    title: "Day-Wise Itineraries",
+    desc: "Balanced morning, afternoon, and evening plans crafted around your pace and interests.",
   },
   {
     icon: PieChart,
-    title: "Budget Agent",
-    desc: "Estimates category-wise and daily expenses, per-person cost, and flags over-budget alerts with savings tips.",
+    title: "Clear Budget Breakdown",
+    desc: "See estimated daily and category costs, per-person spend, and practical ways to save.",
   },
   {
     icon: MapPin,
-    title: "Map Agent",
-    desc: "Resolves coordinates for your stops and renders interactive day-wise markers with Google Maps links.",
+    title: "Interactive Maps",
+    desc: "Explore every stop on an interactive map with one-tap Google Maps navigation links.",
   },
   {
     icon: ImageIcon,
-    title: "Image Agent",
-    desc: "Fetches real destination photography through configured image providers — never fake URLs.",
+    title: "Curated Photography",
+    desc: "Preview your destination with real, high-resolution travel photography.",
   },
 ];
 
@@ -65,155 +62,192 @@ const destinations = [
   },
 ];
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 18 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] },
+  }),
+};
+
 export const LandingPage: React.FC = () => {
   const { user } = useAuth();
 
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-teal-900 via-teal-800 to-slate-900 text-white">
+      <section className="relative overflow-hidden bg-slate-950 text-white">
         <div
-          className="absolute inset-0 opacity-20"
+          className="absolute inset-0 scale-105 bg-cover bg-center opacity-45"
           style={{
             backgroundImage:
               "url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1800&q=80')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
           }}
         />
-        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28">
-          <div className="max-w-3xl">
-            <Badge className="mb-5 bg-white/15 text-white hover:bg-white/20">
-              <Sparkles className="mr-1.5 h-3.5 w-3.5" />
-              Powered by 5 Specialized LangGraph AI Agents
-            </Badge>
-            <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl md:text-6xl">
-              Plan Smarter, Travel Further with{" "}
-              <span className="text-amber-300">Trip AI</span>
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-teal-950/65 to-teal-950/40" />
+
+        <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 md:py-36">
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={fadeUp}
+            className="max-w-3xl"
+          >
+            <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
+              Your next great journey,{" "}
+              <span className="bg-gradient-to-r from-amber-300 to-orange-300 bg-clip-text text-transparent">
+                thoughtfully planned.
+              </span>
             </h1>
-            <p className="mt-5 max-w-2xl text-lg text-teal-50/90 sm:text-xl">
-              Enter your destination, dates, budget, and travel style. Five
-              collaborating AI agents research, build your day-wise itinerary,
-              analyze costs, map every stop, and curate destination imagery.
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-200 sm:text-xl">
+              Tell us where you want to go, when you travel, and your budget. Get a
+              personalized itinerary with maps, estimated costs, and local food picks
+              in seconds.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Button size="lg" variant="accent" asChild>
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <Button
+                size="lg"
+                variant="accent"
+                className="rounded-xl px-7 shadow-lg shadow-orange-950/30 transition hover:-translate-y-0.5"
+                asChild
+              >
                 <Link to={user ? "/plan" : "/login"}>
-                  {user ? "Plan Your Next Trip" : "Get 150 Free Coins"}
+                  {user ? "Plan a Trip" : "Start Planning Free"}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
               <Button
                 size="lg"
                 variant="outline"
-                className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+                className="rounded-xl border-white/25 bg-white/10 px-7 text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/20 hover:text-white"
                 asChild
               >
-                <Link to="/guides">Explore Travel Guides</Link>
+                <Link to="/guides">Explore Guides</Link>
               </Button>
             </div>
-            <div className="mt-10 flex flex-wrap gap-6 text-sm text-teal-100">
-              <span className="flex items-center gap-2">
-                <Users className="h-4 w-4 text-amber-300" />
-                150 Free Coins on Signup
-              </span>
-              <span className="flex items-center gap-2">
-                <CreditCard className="h-4 w-4 text-amber-300" />
-                50 Coins per AI Trip
-              </span>
-              <span className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-amber-300" />
-                Interactive Maps & Sharing
-              </span>
-            </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* 5 Agents */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-20">
-        <div className="mx-auto max-w-2xl text-center">
-          <Badge className="mb-3">Multi-Agent Architecture</Badge>
+      {/* What you get */}
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-24">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={fadeUp}
+          className="mx-auto max-w-2xl text-center"
+        >
           <h2 className="text-3xl font-bold sm:text-4xl">
-            Five AI Specialists Working for Every Trip
+            Everything you need for an effortless trip
           </h2>
-          <p className="mt-3 text-muted-foreground">
-            Orchestrated via LangGraph with typed shared state, retry policies,
-            and execution telemetry.
+          <p className="mt-3 text-base text-muted-foreground">
+            From morning coffee spots to sunset viewpoints — organized cleanly in one
+            place.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {agents.map((agent) => (
-            <Card key={agent.title} className="transition hover:-translate-y-0.5 hover:shadow-md">
-              <CardContent className="p-6">
-                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <agent.icon className="h-5 w-5" />
-                </div>
-                <h3 className="text-lg font-bold">{agent.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{agent.desc}</p>
-              </CardContent>
-            </Card>
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((item, i) => (
+            <motion.div
+              key={item.title}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              custom={i}
+              variants={fadeUp}
+            >
+              <Card className="h-full border-border/70 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg">
+                <CardContent className="p-7">
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-50 to-teal-100 text-primary">
+                    <item.icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="text-lg font-bold">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {item.desc}
+                  </p>
+                </CardContent>
+              </Card>
+            </motion.div>
           ))}
         </div>
       </section>
 
       {/* Destinations */}
-      <section className="bg-muted/60 py-16">
+      <section className="bg-muted/50 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="text-3xl font-bold">Popular Destinations</h2>
-              <p className="mt-1 text-muted-foreground">
-                Browse curated local travel guides or generate your own custom plan.
+              <p className="mt-1.5 text-muted-foreground">
+                Browse curated local guide packages or craft a custom itinerary.
               </p>
             </div>
-            <Button variant="outline" asChild>
+            <Button variant="outline" className="rounded-xl" asChild>
               <Link to="/guides">
                 View all packages <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
           </div>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {destinations.map((dest) => (
-              <Link
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {destinations.map((dest, i) => (
+              <motion.div
                 key={dest.name}
-                to="/guides"
-                className="group relative overflow-hidden rounded-2xl shadow-sm"
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                custom={i}
+                variants={fadeUp}
               >
-                <img
-                  src={dest.image}
-                  alt={dest.name}
-                  className="h-64 w-full object-cover transition duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
-                <div className="absolute bottom-4 left-4 text-white">
-                  <p className="text-xs font-medium uppercase tracking-wider text-amber-300">
-                    {dest.tag}
-                  </p>
-                  <p className="font-display text-2xl font-bold">{dest.name}</p>
-                </div>
-              </Link>
+                <Link
+                  to="/guides"
+                  className="group relative block overflow-hidden rounded-2xl shadow-sm transition-shadow duration-300 hover:shadow-xl"
+                >
+                  <img
+                    src={dest.image}
+                    alt={dest.name}
+                    className="h-72 w-full object-cover transition duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent" />
+                  <div className="absolute bottom-5 left-5 text-white">
+                    <p className="text-xs font-medium uppercase tracking-widest text-amber-300">
+                      {dest.tag}
+                    </p>
+                    <p className="mt-0.5 font-display text-2xl font-bold">
+                      {dest.name}
+                    </p>
+                  </div>
+                </Link>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <div className="rounded-3xl bg-primary px-6 py-12 text-center text-primary-foreground sm:px-12">
-          <h2 className="text-3xl font-bold sm:text-4xl">
-            Ready to build your next itinerary?
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-teal-100">
-            Sign in with Google to receive 150 free trip coins — enough to generate
-            3 full multi-agent travel plans right away.
-          </p>
-          <Button size="lg" variant="accent" className="mt-6" asChild>
-            <Link to={user ? "/plan" : "/login"}>
-              Start Planning Now <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Button>
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-700 via-teal-800 to-slate-900 px-6 py-16 text-center text-white shadow-xl sm:px-12">
+          <div className="relative mx-auto max-w-2xl">
+            <h2 className="text-3xl font-bold sm:text-4xl">
+              Where are you headed next?
+            </h2>
+            <p className="mt-3 text-base text-teal-100/90 sm:text-lg">
+              Sign in with Google and start creating personalized itineraries in
+              under a minute.
+            </p>
+            <Button
+              size="lg"
+              variant="accent"
+              className="mt-8 rounded-xl px-8 shadow-lg transition hover:-translate-y-0.5"
+              asChild
+            >
+              <Link to={user ? "/plan" : "/login"}>
+                {user ? "Plan a Trip" : "Get Started"}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
     </div>
