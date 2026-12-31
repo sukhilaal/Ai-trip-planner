@@ -218,9 +218,8 @@
   color: #f4f1ea !important;
 }
 
-/* Always keep crisp dark text on explicit light/amber surfaces */
-.dark .on-light-bg,
-.dark .on-light-bg * {
+/* Always keep crisp dark text on explicit light/amber banner copy (never override dark buttons) */
+.dark .on-light-bg > p {
   color: #0e4d52 !important;
 }
 

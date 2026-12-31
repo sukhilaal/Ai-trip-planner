@@ -580,7 +580,8 @@ export const LandingPage: React.FC = () => {
             <span className="btn-red-beam shrink-0">
               <Link
                 to="/guides"
-                className="inline-flex h-11 items-center rounded-full bg-[#0E4D52] px-7 font-display text-xl tracking-wide !text-white transition hover:bg-[#15686F]"
+                style={{ color: "#FFFFFF" }}
+                className="inline-flex h-11 items-center rounded-full bg-[#0E4D52] px-7 font-display text-xl tracking-wide text-white transition hover:bg-[#15686F]"
               >
                 Discover More
               </Link>
