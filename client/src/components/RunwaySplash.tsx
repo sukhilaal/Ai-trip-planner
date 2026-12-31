@@ -28,14 +28,14 @@ export const RunwaySplash: React.FC<RunwaySplashProps> = ({ onFinish }) => {
       }
     }, 60);
 
-    // Deliberate smooth hold so the slower plane & full reveal are clearly visible
+    // Deliberate smooth hold (+1s) so the slower plane & full reveal are clearly visible
     const exitTimer = setTimeout(() => {
       setVisible(false);
-    }, 4500);
+    }, 5500);
 
     const doneTimer = setTimeout(() => {
       onFinish();
-    }, 5150);
+    }, 6150);
 
     return () => {
       clearInterval(typeTimer);
