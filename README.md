@@ -1,6 +1,12 @@
 # Trip AI — Multi-Agent AI Travel Planner
 
 <p align="center">
+  <a href="https://trip-ai-planner.vercel.app">
+    <img src="https://img.shields.io/badge/LIVE_SITE-trip--ai--planner.vercel.app-0E4D52?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Site" />
+  </a>
+</p>
+
+<p align="center">
   <a href="https://trip-ai-planner.vercel.app"><strong>Live Demo »</strong></a>
   ·
   <a href="https://github.com/sukhilaal/trip-ai/blob/main/ARCHITECTURE.md">Architecture</a>
