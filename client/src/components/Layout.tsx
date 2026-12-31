@@ -35,7 +35,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const [mobileOpen, setMobileOpen] = useState(false);
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
-      return localStorage.getItem("trip-ai-theme") !== "light";
+      return localStorage.getItem("trip-ai-theme-v2") !== "light";
     } catch {
       return true;
     }
@@ -45,10 +45,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     const root = document.documentElement;
     if (darkMode) {
       root.classList.add("dark");
-      localStorage.setItem("trip-ai-theme", "dark");
+      localStorage.setItem("trip-ai-theme-v2", "dark");
     } else {
       root.classList.remove("dark");
-      localStorage.setItem("trip-ai-theme", "light");
+      localStorage.setItem("trip-ai-theme-v2", "light");
     }
   }, [darkMode]);
 
