@@ -24,6 +24,21 @@
     --radius: 1rem;
   }
 
+  .dark {
+    --background: 185 52% 7%;
+    --foreground: 48 33% 95%;
+    --card: 185 45% 11%;
+    --card-foreground: 48 33% 95%;
+    --primary: 37 91% 55%;
+    --primary-foreground: 185 60% 10%;
+    --secondary: 185 35% 16%;
+    --secondary-foreground: 48 33% 95%;
+    --muted: 185 32% 14%;
+    --muted-foreground: 184 18% 70%;
+    --border: 185 28% 20%;
+    --input: 185 28% 22%;
+  }
+
   html {
     scroll-behavior: smooth;
     scrollbar-gutter: stable;
@@ -126,6 +141,49 @@
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.72);
   box-shadow: 0 12px 34px rgba(14, 77, 82, 0.1);
+}
+
+.dark .glass-card-light {
+  background: rgba(14, 52, 56, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+}
+
+.dark .bg-\[\#FAF9F5\] {
+  background-color: #081e21 !important;
+}
+
+.dark .bg-white {
+  background-color: #0d2a2e !important;
+}
+
+.dark .text-\[\#0E4D52\] {
+  color: #f4f1ea !important;
+}
+
+.dark .text-\[\#0E4D52\]\/70,
+.dark .text-\[\#0E4D52\]\/65,
+.dark .text-\[\#0E4D52\]\/75,
+.dark .text-\[\#0E4D52\]\/80 {
+  color: rgba(244, 241, 234, 0.78) !important;
+}
+
+/* Water wave animations inside Made By capsule */
+@keyframes wave-slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.water-wave-track {
+  animation: wave-slide 3.2s linear infinite;
+}
+
+.water-wave-track-slow {
+  animation: wave-slide 5s linear infinite reverse;
 }
 
 /* 3D Globe spin animation */

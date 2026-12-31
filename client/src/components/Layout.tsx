@@ -7,8 +7,10 @@ import {
   LogOut,
   Map,
   Menu,
+  Moon,
   ShieldCheck,
   Sparkles,
+  Sun,
   User,
   X,
 } from "lucide-react";
@@ -31,6 +33,24 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem("trip-ai-theme") === "dark";
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (darkMode) {
+      root.classList.add("dark");
+      localStorage.setItem("trip-ai-theme", "dark");
+    } else {
+      root.classList.remove("dark");
+      localStorage.setItem("trip-ai-theme", "light");
+    }
+  }, [darkMode]);
 
   useEffect(() => {
     if (window.scrollY > 0) {
@@ -113,7 +133,16 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             </nav>
           </LayoutGroup>
 
-          <div className="hidden shrink-0 items-center gap-2.5 md:flex">
+          <div className="hidden shrink-0 items-center gap-2 md:flex">
+            <button
+              type="button"
+              onClick={() => setDarkMode((prev) => !prev)}
+              aria-label="Toggle dark mode"
+              title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/12 text-white backdrop-blur-md transition hover:bg-white/25"
+            >
+              {darkMode ? <Sun className="h-4 w-4 text-[#FDE68A]" /> : <Moon className="h-4 w-4" />}
+            </button>
             {user ? (
               <>
                 <Link
@@ -165,13 +194,23 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             )}
           </div>
 
-          <button
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-white transition hover:bg-white/10 md:hidden"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label="Toggle menu"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          <div className="flex items-center gap-1.5 md:hidden">
+            <button
+              type="button"
+              onClick={() => setDarkMode((prev) => !prev)}
+              aria-label="Toggle dark mode"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/12 text-white"
+            >
+              {darkMode ? <Sun className="h-4 w-4 text-[#FDE68A]" /> : <Moon className="h-4 w-4" />}
+            </button>
+            <button
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-white transition hover:bg-white/10"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label="Toggle menu"
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
 
         <AnimatePresence>

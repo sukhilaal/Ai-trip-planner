@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "@/context/AuthContext";
 import { Layout } from "@/components/Layout";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
+import { RunwaySplash } from "@/components/RunwaySplash";
 import { LandingPage } from "@/pages/LandingPage";
 import { LoginPage } from "@/pages/LoginPage";
 import { DashboardPage } from "@/pages/DashboardPage";
@@ -18,8 +19,26 @@ import { AdminDashboardPage } from "@/pages/AdminDashboardPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 
 export const App: React.FC = () => {
+  const [showSplash, setShowSplash] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem("trip-ai-splash-seen") !== "1";
+    } catch {
+      return true;
+    }
+  });
+
+  const handleFinishSplash = () => {
+    try {
+      sessionStorage.setItem("trip-ai-splash-seen", "1");
+    } catch {
+      // ignore storage errors
+    }
+    setShowSplash(false);
+  };
+
   return (
     <AuthProvider>
+      {showSplash && <RunwaySplash onFinish={handleFinishSplash} />}
       <BrowserRouter>
         <Layout>
           <Routes>

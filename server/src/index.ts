@@ -21,9 +21,13 @@ export const createApp = () => {
   app.set("trust proxy", 1);
   app.use(helmet());
 
-  const allowedOrigins = env.FRONTEND_URL.split(",")
-    .map((o) => o.trim().replace(/\/$/, ""))
-    .filter(Boolean);
+  const allowedOrigins = new Set([
+    ...env.FRONTEND_URL.split(",")
+      .map((o) => o.trim().replace(/\/$/, ""))
+      .filter(Boolean),
+    "https://trip-ai-planner.vercel.app",
+    "https://trip-ai-murex-alpha.vercel.app",
+  ]);
 
   app.use(
     cors({
@@ -31,7 +35,8 @@ export const createApp = () => {
         if (!origin) return callback(null, true);
         const normalized = origin.replace(/\/$/, "");
         if (
-          allowedOrigins.includes(normalized) ||
+          allowedOrigins.has(normalized) ||
+          /^https:\/\/trip(-ai)?-[a-z0-9-]+\.vercel\.app$/i.test(normalized) ||
           (!env.IS_PROD && /^http:\/\/localhost:\d+$/.test(normalized))
         ) {
           return callback(null, true);
