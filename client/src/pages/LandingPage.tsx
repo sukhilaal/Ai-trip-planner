@@ -142,22 +142,129 @@ export const LandingPage: React.FC = () => {
         >
           {/* Clipped background layers so dropdowns can overflow smoothly */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2.75rem]">
+            {/* Lighthouse looping video behind the LEFT teal text side only */}
+            <div className="absolute inset-y-0 left-0 w-full md:w-[64%]">
+              <video
+                src="/hero-lighthouse.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                className="h-full w-full object-cover opacity-65"
+              />
+              {/* Deep teal glass tint so video blends smoothly & text glows cleanly */}
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0E4D52]/75 via-[#0E4D52]/55 to-[#0E4D52]/80" />
+            </div>
+
+            {/* Golden amber curved panel on the RIGHT remains untouched */}
             <div
               className="absolute inset-y-0 right-0 hidden w-[46%] rounded-l-[5rem] bg-[#F5A623] md:block"
               style={{ clipPath: "ellipse(105% 120% at 100% 50%)" }}
             />
-            <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#2fa4ab]/35 blur-3xl" />
-            <div className="absolute bottom-0 right-24 h-72 w-72 rounded-full bg-[#FDE68A]/35 blur-3xl" />
+            <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#2fa4ab]/30 blur-3xl" />
+            <div className="absolute bottom-0 right-24 h-72 w-72 rounded-full bg-[#FDE68A]/30 blur-3xl" />
           </div>
 
           <div className="relative grid items-center gap-10 px-6 pb-8 pt-12 sm:px-10 md:grid-cols-12 md:pb-10 md:pt-14">
             <div className="md:col-span-6">
-              <p className="font-hand text-2xl text-white/90 sm:text-3xl">
+              <p className="glass-ray-text inline-block font-hand text-2xl sm:text-3xl">
                 Discover
               </p>
-              <h1 className="mt-1 font-display text-6xl leading-[0.95] text-white sm:text-7xl md:text-8xl">
-                The World
-              </h1>
+
+              {/* Line 1: "The" + minimal car with spinning wheels at bottom-right */}
+              <div className="mt-1 flex items-end gap-2">
+                <span className="glass-ray-text font-display text-6xl leading-[0.95] sm:text-7xl md:text-8xl">
+                  The
+                </span>
+                <motion.svg
+                  viewBox="0 0 64 30"
+                  className="mb-2 h-8 w-14 shrink-0 text-white/95 drop-shadow-[0_0_10px_rgba(253,230,138,0.65)] sm:h-9 sm:w-16"
+                  fill="none"
+                  animate={{ y: [0, -1.5, 0] }}
+                  transition={{ duration: 0.7, repeat: Infinity, ease: "easeInOut" }}
+                  aria-hidden="true"
+                >
+                  {/* Minimal car body */}
+                  <path
+                    d="M6 20 H56 C58 20 59 18 57 16 L49 12 L42 6 C40 4 38 4 35 4 H21 C18 4 16 5 14 7 L9 13 L5 16 C4 17 4 20 6 20 Z"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinejoin="round"
+                  />
+                  <line x1="28" y1="4.5" x2="28" y2="13" stroke="currentColor" strokeWidth="1.6" />
+                  <line x1="12" y1="13" x2="48" y2="13" stroke="currentColor" strokeWidth="1.5" opacity="0.7" />
+                  {/* Spinning front & rear wheels */}
+                  <g className="animate-wheel-spin">
+                    <circle cx="17" cy="21" r="5" fill="#0E4D52" stroke="currentColor" strokeWidth="2.2" />
+                    <line x1="17" y1="16.5" x2="17" y2="25.5" stroke="currentColor" strokeWidth="1.4" />
+                    <line x1="12.5" y1="21" x2="21.5" y2="21" stroke="currentColor" strokeWidth="1.4" />
+                  </g>
+                  <g className="animate-wheel-spin">
+                    <circle cx="46" cy="21" r="5" fill="#0E4D52" stroke="currentColor" strokeWidth="2.2" />
+                    <line x1="46" y1="16.5" x2="46" y2="25.5" stroke="currentColor" strokeWidth="1.4" />
+                    <line x1="41.5" y1="21" x2="50.5" y2="21" stroke="currentColor" strokeWidth="1.4" />
+                  </g>
+                </motion.svg>
+              </div>
+
+              {/* Line 2: "World" + minimal triangular sailboat with flapping sail */}
+              <div className="flex items-end gap-2">
+                <h1 className="glass-ray-text font-display text-6xl leading-[0.95] sm:text-7xl md:text-8xl">
+                  World
+                </h1>
+                <motion.svg
+                  viewBox="0 0 56 46"
+                  className="mb-2 h-10 w-12 shrink-0 text-white/95 drop-shadow-[0_0_10px_rgba(253,230,138,0.65)] sm:h-11 sm:w-14"
+                  fill="none"
+                  animate={{ rotate: [-2.5, 2.5, -2.5], y: [0, -2, 0] }}
+                  transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+                  aria-hidden="true"
+                >
+                  {/* Mast */}
+                  <line x1="26" y1="6" x2="26" y2="32" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  {/* Flapping triangular main sail */}
+                  <motion.path
+                    d="M26 7 L44 30 L26 30 Z"
+                    fill="rgba(255,255,255,0.28)"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                    animate={{
+                      d: [
+                        "M26 7 Q38 18 44 30 L26 30 Z",
+                        "M26 7 Q34 20 40 30 L26 30 Z",
+                        "M26 7 Q38 18 44 30 L26 30 Z",
+                      ],
+                    }}
+                    transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                  />
+                  {/* Small jib sail */}
+                  <path
+                    d="M24 12 L12 30 L24 30 Z"
+                    fill="rgba(253,230,138,0.28)"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinejoin="round"
+                  />
+                  {/* Boat hull */}
+                  <path
+                    d="M6 32 H48 L42 40 H12 Z"
+                    fill="rgba(255,255,255,0.22)"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                  />
+                  {/* Minimal water ripple underneath */}
+                  <path
+                    d="M4 43 Q16 40 28 43 T52 43"
+                    stroke="#FDE68A"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    opacity="0.8"
+                  />
+                </motion.svg>
+              </div>
 
               <div className="mt-10 flex flex-wrap items-center gap-5">
                 <div className="relative">
