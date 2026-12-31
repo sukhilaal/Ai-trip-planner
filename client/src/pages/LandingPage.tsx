@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useInView } from "framer-motion";
 import {
   ArrowRight,
   Calendar,
@@ -93,6 +93,8 @@ export const LandingPage: React.FC = () => {
   const [travelers, setTravelers] = useState(2);
   const [openMenu, setOpenMenu] = useState<"dates" | "travelers" | null>(null);
   const barRef = useRef<HTMLFormElement | null>(null);
+  const stepsSectionRef = useRef<HTMLDivElement | null>(null);
+  const stepsInView = useInView(stepsSectionRef, { once: true, amount: 0.1 });
 
   useEffect(() => {
     const onOutside = (e: MouseEvent) => {
@@ -399,14 +401,17 @@ export const LandingPage: React.FC = () => {
           </motion.div>
 
           {/* Logo-style straight-flying plane + undulating hot-air waves revealing all 3 glass pills */}
-          <div className="relative mt-14 overflow-x-clip py-2">
+          <div ref={stepsSectionRef} className="relative mt-14 overflow-x-clip py-2">
             {/* Plane + animated wave exhaust sweeping across & revealing the pills */}
             <motion.div
               className="pointer-events-none absolute left-0 top-1/2 z-20 hidden -translate-y-1/2 md:block"
               initial={{ x: "-6%", opacity: 0 }}
-              whileInView={{ x: "105%", opacity: [0, 1, 1, 0] }}
-              viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 2.4, ease: "easeInOut" }}
+              animate={
+                stepsInView
+                  ? { x: "105%", opacity: [0, 1, 1, 0] }
+                  : { x: "-6%", opacity: 0 }
+              }
+              transition={{ duration: 2.0, ease: "easeInOut" }}
             >
               <div className="flex items-center">
                 <svg viewBox="0 0 90 22" className="mr-[-4px] h-6 w-24 overflow-visible" fill="none">
@@ -452,9 +457,12 @@ export const LandingPage: React.FC = () => {
             <motion.div
               className="relative z-10 grid gap-5 md:grid-cols-3"
               initial={{ clipPath: "inset(0 100% 0 0)" }}
-              whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 2.2, ease: "easeInOut" }}
+              animate={
+                stepsInView
+                  ? { clipPath: "inset(0 0% 0 0)" }
+                  : { clipPath: "inset(0 100% 0 0)" }
+              }
+              transition={{ duration: 1.9, ease: "easeInOut" }}
             >
               {steps.map((step) => (
                 <div
