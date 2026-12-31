@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -59,6 +59,7 @@ type FormValues = z.infer<typeof formSchema>;
 export const PlanTripPage: React.FC = () => {
   const { user, updateCoinBalance } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const [selectedPrefs, setSelectedPrefs] = useState<string[]>([
     "Cultural experiences",
@@ -83,11 +84,11 @@ export const PlanTripPage: React.FC = () => {
   } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      origin: "",
-      destination: "",
-      startDate: today,
-      endDate: threeDaysLater,
-      travelers: 2,
+      origin: searchParams.get("origin") || "",
+      destination: searchParams.get("destination") || "",
+      startDate: searchParams.get("startDate") || today,
+      endDate: searchParams.get("endDate") || threeDaysLater,
+      travelers: Number(searchParams.get("travelers")) || 2,
       budget: 25000,
       currency: "INR",
       accommodationType: "Mid-range hotel",

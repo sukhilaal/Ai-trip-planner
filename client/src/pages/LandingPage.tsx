@@ -1,13 +1,16 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   Calendar,
   Check,
   Compass,
   MapPin,
+  Minus,
+  Plane,
+  Plus,
   Users,
 } from "lucide-react";
 import { api } from "@/lib/api";
@@ -21,17 +24,17 @@ const steps = [
   {
     num: "1",
     title: "Choose Your Destination",
-    desc: "Pick where you are headed, dates, group size, and your budget.",
+    desc: "Pick route, dates, group size, and budget.",
   },
   {
     num: "2",
     title: "Get a Custom Plan",
-    desc: "Receive day-wise activities, food spots, cost estimates, and maps.",
+    desc: "Day-wise plans, food picks, costs, and maps.",
   },
   {
     num: "3",
     title: "Enjoy Your Trip",
-    desc: "Save your itinerary, navigate with maps, and share with friends.",
+    desc: "Save, navigate, and share with friends.",
   },
 ];
 
@@ -67,10 +70,39 @@ const fadeUp = {
   }),
 };
 
+const shortDate = (iso: string) => {
+  if (!iso) return "";
+  const d = new Date(`${iso}T00:00:00`);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+};
+
 export const LandingPage: React.FC = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [destQuery, setDestQuery] = useState("");
+
+  const today = new Date().toISOString().split("T")[0];
+  const threeDaysLater = new Date(Date.now() + 3 * 86400000)
+    .toISOString()
+    .split("T")[0];
+
+  const [origin, setOrigin] = useState("");
+  const [destination, setDestination] = useState("");
+  const [startDate, setStartDate] = useState(today);
+  const [endDate, setEndDate] = useState(threeDaysLater);
+  const [travelers, setTravelers] = useState(2);
+  const [openMenu, setOpenMenu] = useState<"dates" | "travelers" | null>(null);
+  const barRef = useRef<HTMLFormElement | null>(null);
+
+  useEffect(() => {
+    const onOutside = (e: MouseEvent) => {
+      if (barRef.current && !barRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
+      }
+    };
+    document.addEventListener("mousedown", onOutside);
+    return () => document.removeEventListener("mousedown", onOutside);
+  }, []);
 
   const { data: coinPackages = [] } = useQuery({
     queryKey: ["coin-packages-landing"],
@@ -82,14 +114,20 @@ export const LandingPage: React.FC = () => {
 
   const handleQuickPlan = (e: React.FormEvent) => {
     e.preventDefault();
-    navigate(user ? "/plan" : "/login");
+    const params = new URLSearchParams();
+    if (origin.trim()) params.set("origin", origin.trim());
+    if (destination.trim()) params.set("destination", destination.trim());
+    if (startDate) params.set("startDate", startDate);
+    if (endDate) params.set("endDate", endDate);
+    if (travelers) params.set("travelers", String(travelers));
+    const target = `/plan${params.toString() ? `?${params.toString()}` : ""}`;
+    navigate(user ? target : "/login", { state: { from: target } });
   };
 
   return (
     <div className="bg-[#FAF9F5]">
       {/* ================= FLOATING GLASS HERO BLOCK ================= */}
-      <section className="relative overflow-hidden px-4 pb-10 pt-6 sm:px-6 md:pt-8">
-        {/* Soft ambient backdrop glow behind the floating hero */}
+      <section className="relative overflow-x-clip px-4 pb-10 pt-6 sm:px-6 md:pt-8">
         <div className="pointer-events-none absolute left-10 top-0 h-80 w-80 rounded-full bg-[#0E4D52]/20 blur-3xl" />
         <div className="pointer-events-none absolute right-10 top-10 h-96 w-96 rounded-full bg-[#F5A623]/25 blur-3xl" />
 
@@ -97,23 +135,19 @@ export const LandingPage: React.FC = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.75rem] border border-white/25 bg-[#0E4D52] shadow-[0_28px_80px_rgba(14,77,82,0.32)]"
+          className="relative mx-auto max-w-7xl rounded-[2.75rem] border border-white/25 bg-[#0E4D52] shadow-[0_28px_80px_rgba(14,77,82,0.32)]"
         >
-          {/* Curved Golden Amber organic accent */}
-          <div
-            className="pointer-events-none absolute inset-y-0 right-0 hidden w-[46%] rounded-l-[5rem] bg-[#F5A623] md:block"
-            style={{
-              clipPath: "ellipse(105% 120% at 100% 50%)",
-            }}
-          />
+          {/* Clipped background layers so dropdowns can overflow smoothly */}
+          <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2.75rem]">
+            <div
+              className="absolute inset-y-0 right-0 hidden w-[46%] rounded-l-[5rem] bg-[#F5A623] md:block"
+              style={{ clipPath: "ellipse(105% 120% at 100% 50%)" }}
+            />
+            <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#2fa4ab]/35 blur-3xl" />
+            <div className="absolute bottom-0 right-24 h-72 w-72 rounded-full bg-[#FDE68A]/35 blur-3xl" />
+          </div>
 
-          {/* Ambient inner glass glows */}
-          <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#2fa4ab]/35 blur-3xl" />
-          <div className="pointer-events-none absolute bottom-0 right-24 h-72 w-72 rounded-full bg-[#FDE68A]/35 blur-3xl" />
-          <div className="pointer-events-none absolute inset-0 bg-white/[0.04] backdrop-blur-[2px]" />
-
-          <div className="relative grid items-center gap-10 px-6 pb-10 pt-12 sm:px-10 md:grid-cols-12 md:pb-12 md:pt-14">
-            {/* Left: Single-Color Freehand Title + Ambient Glass Buttons */}
+          <div className="relative grid items-center gap-10 px-6 pb-8 pt-12 sm:px-10 md:grid-cols-12 md:pb-10 md:pt-14">
             <div className="md:col-span-6">
               <p className="font-hand text-2xl text-white/90 sm:text-3xl">
                 Discover
@@ -150,7 +184,6 @@ export const LandingPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Right: Three.js Smooth Rounded Floating Glass Image */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -167,34 +200,172 @@ export const LandingPage: React.FC = () => {
             </motion.div>
           </div>
 
-          {/* Inner Floating Frosted-Glass Quick Search Bar */}
-          <div className="relative z-10 px-5 pb-6 sm:px-10 sm:pb-8">
+          {/* Interactive Frosted-Glass Quick Trip Bar */}
+          <div className="relative z-20 px-5 pb-7 sm:px-10 sm:pb-9">
             <form
+              ref={barRef}
               onSubmit={handleQuickPlan}
-              className="grid items-center gap-3 rounded-[2rem] border border-white/30 bg-white/15 p-3 text-white shadow-[0_12px_36px_rgba(8,52,56,0.25)] backdrop-blur-2xl sm:grid-cols-4 sm:p-3.5"
+              className="grid items-center gap-2.5 rounded-[2.25rem] border border-white/30 bg-white/15 p-3 text-white shadow-[0_12px_36px_rgba(8,52,56,0.28)] backdrop-blur-2xl lg:grid-cols-12"
             >
-              <label className="flex items-center gap-2.5 rounded-full border border-white/20 bg-white/15 px-4 py-2.5 backdrop-blur-md">
-                <MapPin className="h-4 w-4 shrink-0 text-white" />
+              {/* FROM */}
+              <label className="flex h-11 items-center gap-2 rounded-full border border-white/25 bg-white/15 px-4 backdrop-blur-md lg:col-span-2">
+                <Plane className="h-4 w-4 shrink-0 text-white" />
                 <input
                   type="text"
-                  value={destQuery}
-                  onChange={(e) => setDestQuery(e.target.value)}
-                  placeholder="Location"
+                  value={origin}
+                  onChange={(e) => setOrigin(e.target.value)}
+                  placeholder="From"
                   className="w-full bg-transparent text-sm font-medium text-white outline-none placeholder:text-white/70"
                 />
               </label>
-              <div className="flex items-center gap-2.5 rounded-full border border-white/20 bg-white/15 px-4 py-2.5 text-sm text-white/85 backdrop-blur-md">
-                <Calendar className="h-4 w-4 shrink-0 text-white" />
-                <span>Pick dates</span>
+
+              {/* TO */}
+              <label className="flex h-11 items-center gap-2 rounded-full border border-white/25 bg-white/15 px-4 backdrop-blur-md lg:col-span-3">
+                <MapPin className="h-4 w-4 shrink-0 text-white" />
+                <input
+                  type="text"
+                  value={destination}
+                  onChange={(e) => setDestination(e.target.value)}
+                  placeholder="To (Destination)"
+                  className="w-full bg-transparent text-sm font-medium text-white outline-none placeholder:text-white/70"
+                />
+              </label>
+
+              {/* PICK DATES DROPDOWN */}
+              <div className="relative lg:col-span-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setOpenMenu((prev) => (prev === "dates" ? null : "dates"))
+                  }
+                  className="flex h-11 w-full items-center gap-2 rounded-full border border-white/25 bg-white/15 px-4 text-left text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/25"
+                >
+                  <Calendar className="h-4 w-4 shrink-0" />
+                  <span className="truncate">
+                    {startDate && endDate
+                      ? `${shortDate(startDate)} – ${shortDate(endDate)}`
+                      : "Pick dates"}
+                  </span>
+                </button>
+
+                <AnimatePresence>
+                  {openMenu === "dates" && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                      transition={{ duration: 0.16 }}
+                      className="absolute left-0 top-14 z-50 w-72 space-y-3 rounded-3xl border border-white/40 bg-[#0E4D52]/95 p-4 text-white shadow-2xl backdrop-blur-2xl"
+                    >
+                      <div>
+                        <label className="mb-1 block text-xs font-medium text-white/75">
+                          Start Date
+                        </label>
+                        <input
+                          type="date"
+                          value={startDate}
+                          min={today}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setStartDate(val);
+                            if (endDate < val) setEndDate(val);
+                          }}
+                          className="h-10 w-full rounded-xl border border-white/25 bg-white/15 px-3 text-sm text-white outline-none [color-scheme:dark]"
+                        />
+                      </div>
+                      <div>
+                        <label className="mb-1 block text-xs font-medium text-white/75">
+                          End Date
+                        </label>
+                        <input
+                          type="date"
+                          value={endDate}
+                          min={startDate || today}
+                          onChange={(e) => setEndDate(e.target.value)}
+                          className="h-10 w-full rounded-xl border border-white/25 bg-white/15 px-3 text-sm text-white outline-none [color-scheme:dark]"
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setOpenMenu(null)}
+                        className="h-9 w-full rounded-full bg-white/20 text-xs font-bold text-white transition hover:bg-white/30"
+                      >
+                        Done
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
-              <div className="flex items-center gap-2.5 rounded-full border border-white/20 bg-white/15 px-4 py-2.5 text-sm text-white/85 backdrop-blur-md">
-                <Users className="h-4 w-4 shrink-0 text-white" />
-                <span>Travelers</span>
+
+              {/* TRAVELERS STEPPER DROPDOWN */}
+              <div className="relative lg:col-span-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setOpenMenu((prev) =>
+                      prev === "travelers" ? null : "travelers"
+                    )
+                  }
+                  className="flex h-11 w-full items-center gap-2 rounded-full border border-white/25 bg-white/15 px-4 text-left text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/25"
+                >
+                  <Users className="h-4 w-4 shrink-0" />
+                  <span className="truncate">
+                    {travelers} {travelers === 1 ? "Traveler" : "Travelers"}
+                  </span>
+                </button>
+
+                <AnimatePresence>
+                  {openMenu === "travelers" && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                      transition={{ duration: 0.16 }}
+                      className="absolute left-0 top-14 z-50 w-60 rounded-3xl border border-white/40 bg-[#0E4D52]/95 p-4 text-white shadow-2xl backdrop-blur-2xl"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-medium">Travelers</span>
+                        <div className="flex items-center gap-3">
+                          <button
+                            type="button"
+                            onClick={() => setTravelers((n) => Math.max(1, n - 1))}
+                            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-white/15 transition hover:bg-white/25 disabled:opacity-40"
+                            disabled={travelers <= 1}
+                            aria-label="Decrease travelers"
+                          >
+                            <Minus className="h-3.5 w-3.5" />
+                          </button>
+                          <span className="w-5 text-center font-bold tabular-nums">
+                            {travelers}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setTravelers((n) => Math.min(25, n + 1))}
+                            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-white/15 transition hover:bg-white/25 disabled:opacity-40"
+                            disabled={travelers >= 25}
+                            aria-label="Increase travelers"
+                          >
+                            <Plus className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setOpenMenu(null)}
+                        className="mt-3 h-9 w-full rounded-full bg-white/20 text-xs font-bold text-white transition hover:bg-white/30"
+                      >
+                        Apply
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
-              <span className="btn-red-beam w-full">
+
+              {/* PLAN NOW */}
+              <span className="btn-red-beam w-full lg:col-span-2">
                 <button
                   type="submit"
-                  className="inline-flex h-11 w-full items-center justify-center rounded-full bg-[#083438]/90 px-5 text-sm font-bold text-white backdrop-blur-md transition hover:bg-[#083438]"
+                  className="inline-flex h-11 w-full items-center justify-center rounded-full bg-[#083438]/95 px-5 text-sm font-bold text-white transition hover:bg-[#083438]"
                 >
                   Plan Now
                 </button>
@@ -204,63 +375,100 @@ export const LandingPage: React.FC = () => {
         </motion.div>
       </section>
 
-      {/* ================= EASY STEPS ================= */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={fadeUp}
-          className="text-center"
-        >
-          <h2 className="font-display text-4xl text-[#0E4D52] sm:text-5xl">
-            Easy Steps For Bookings
-          </h2>
-        </motion.div>
+      {/* ================= EASY STEPS — FLIGHT-REVEALED GLASS PILLS ================= */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#FAF9F5] via-[#ebf4f4] to-[#FAF9F5] px-4 py-20 sm:px-6">
+        <div className="mx-auto max-w-6xl">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={fadeUp}
+            className="text-center"
+          >
+            <h2 className="font-display text-4xl text-[#0E4D52] sm:text-5xl">
+              Easy Steps For Bookings
+            </h2>
+          </motion.div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {steps.map((step, i) => (
+          {/* Animated flight path & plane revealing the 3 transparent glass pills */}
+          <div className="relative mt-14">
+            {/* Dashed flight track */}
+            <div className="pointer-events-none absolute left-0 right-0 top-1/2 hidden h-[2px] -translate-y-1/2 border-t-2 border-dashed border-[#0E4D52]/25 md:block" />
+
+            {/* Flying plane sweeping left-to-right across the pills */}
             <motion.div
-              key={step.num}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              custom={i}
-              variants={fadeUp}
-              className="glass-card-light rounded-[2rem] p-7 transition duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+              className="pointer-events-none absolute left-0 top-1/2 z-20 hidden -translate-y-1/2 md:block"
+              initial={{ x: "-6%", opacity: 0 }}
+              whileInView={{ x: "104%", opacity: [0, 1, 1, 0] }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0E4D52] font-display text-xl text-white">
-                {step.num}
-              </span>
-              <h3 className="mt-4 font-sans text-lg font-bold text-[#0E4D52]">
-                {step.title}
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#0E4D52]/70">
-                {step.desc}
-              </p>
+              <div className="flex items-center">
+                <svg viewBox="0 0 60 16" className="mr-[-4px] h-4 w-16" fill="none">
+                  <path
+                    d="M0 8 Q10 2 20 8 T40 8 T60 8"
+                    stroke="#F5A623"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0E4D52] text-white shadow-lg">
+                  <Plane className="h-5 w-5 rotate-45" />
+                </span>
+              </div>
             </motion.div>
-          ))}
-        </div>
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={fadeUp}
-          className="mt-10 flex flex-col items-center justify-between gap-4 rounded-[2rem] bg-[#F5A623] px-8 py-6 text-[#0E4D52] shadow-lg sm:flex-row"
-        >
-          <p className="font-display text-3xl text-[#0E4D52] sm:text-4xl">
-            Curated Tours and Custom Trips, Globally
-          </p>
-          <span className="btn-red-beam shrink-0">
-            <Link
-              to="/guides"
-              className="inline-flex h-10 items-center bg-white/95 px-6 text-sm font-bold text-[#0E4D52]"
-            >
-              Discover More
-            </Link>
-          </span>
-        </motion.div>
+            {/* 3 Transparent Frosted-Glass Pill Cards */}
+            <div className="relative z-10 grid gap-5 md:grid-cols-3">
+              {steps.map((step, i) => (
+                <motion.div
+                  key={step.num}
+                  initial={{ opacity: 0, scale: 0.9, y: 12 }}
+                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: 0.3 + i * 0.45,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="flex items-center gap-4 rounded-full border border-[#0E4D52]/15 bg-white/55 px-6 py-5 shadow-[0_14px_38px_rgba(14,77,82,0.1)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:bg-white/75 hover:shadow-[0_18px_46px_rgba(14,77,82,0.16)]"
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0E4D52]/90 font-display text-2xl text-white shadow-md">
+                    {step.num}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-sans text-base font-bold text-[#0E4D52]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-0.5 text-xs leading-relaxed text-[#0E4D52]/75">
+                      {step.desc}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={fadeUp}
+            className="mt-12 flex flex-col items-center justify-between gap-4 rounded-full bg-[#F5A623] px-9 py-5 text-[#0E4D52] shadow-lg sm:flex-row"
+          >
+            <p className="font-display text-2xl text-[#0E4D52] sm:text-3xl">
+              Curated Tours and Custom Trips, Globally
+            </p>
+            <span className="btn-red-beam shrink-0">
+              <Link
+                to="/guides"
+                className="inline-flex h-10 items-center bg-white/95 px-6 text-sm font-bold text-[#0E4D52]"
+              >
+                Discover More
+              </Link>
+            </span>
+          </motion.div>
+        </div>
       </section>
 
       {/* ================= TRENDING DESTINATIONS ================= */}
