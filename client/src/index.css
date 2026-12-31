@@ -129,6 +129,46 @@
   border-radius: 9999px;
 }
 
+/* Running white strip border beam on hover for destination cards */
+.card-white-beam {
+  position: relative;
+  padding: 2.5px;
+  border-radius: 2.45rem;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.35s ease;
+}
+
+.card-white-beam::before {
+  content: "";
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 235deg,
+    rgba(255, 255, 255, 0.95) 295deg,
+    rgba(255, 255, 255, 0.4) 330deg,
+    transparent 360deg
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  animation: spin-beam 2.4s linear infinite;
+}
+
+.card-white-beam:hover::before {
+  opacity: 1;
+}
+
+.card-white-beam:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 28px rgba(255, 255, 255, 0.28), 0 18px 42px rgba(8, 52, 56, 0.35);
+}
+
+.card-white-beam > * {
+  position: relative;
+  z-index: 1;
+}
+
 /* Frosted glass surface */
 .glass-panel {
   background: rgba(255, 255, 255, 0.14);

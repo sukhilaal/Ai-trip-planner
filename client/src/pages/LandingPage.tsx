@@ -507,20 +507,22 @@ export const LandingPage: React.FC = () => {
                 custom={i}
                 variants={fadeUp}
               >
-                <Link
-                  to="/guides"
-                  className="group relative block overflow-hidden rounded-[2.4rem] shadow-md transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
-                >
-                  <ThreePlaceImage
-                    src={dest.image}
-                    alt={dest.name}
-                    className="h-72 w-full"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#083438]/85 via-transparent to-transparent" />
-                  <p className="pointer-events-none absolute bottom-5 left-6 font-display text-4xl text-white">
-                    {dest.name}
-                  </p>
-                </Link>
+                <div className="card-white-beam">
+                  <Link
+                    to="/guides"
+                    className="group relative block overflow-hidden rounded-[2.3rem] bg-[#083438] shadow-md"
+                  >
+                    <ThreePlaceImage
+                      src={dest.image}
+                      alt={dest.name}
+                      className="h-72 w-full"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#083438]/85 via-transparent to-transparent" />
+                    <p className="pointer-events-none absolute bottom-5 left-6 font-display text-4xl text-white">
+                      {dest.name}
+                    </p>
+                  </Link>
+                </div>
               </motion.div>
             ))}
           </div>
