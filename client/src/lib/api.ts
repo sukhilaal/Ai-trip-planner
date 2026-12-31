@@ -1,8 +1,13 @@
 import axios, { AxiosError } from "axios";
 
+const envApiUrl = import.meta.env.VITE_API_URL?.replace(/\/$/, "");
+const isLocalhostUrl = envApiUrl?.includes("localhost") || envApiUrl?.includes("127.0.0.1");
 const baseURL =
-  import.meta.env.VITE_API_URL?.replace(/\/$/, "") ||
-  (import.meta.env.PROD ? "/api" : "http://localhost:3001/api");
+  envApiUrl && !(import.meta.env.PROD && isLocalhostUrl)
+    ? envApiUrl
+    : import.meta.env.PROD
+      ? "/api"
+      : "http://localhost:3001/api";
 
 export const api = axios.create({
   baseURL,
