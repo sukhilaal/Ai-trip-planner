@@ -200,53 +200,59 @@ export const LandingPage: React.FC = () => {
             </motion.div>
           </div>
 
-          {/* Interactive Frosted-Glass Quick Trip Bar */}
+          {/* Interactive Frosted-Glass Quick Trip Bar (always horizontal queue format + red beam hover on every option) */}
           <div className="relative z-20 px-5 pb-7 sm:px-10 sm:pb-9">
             <form
               ref={barRef}
               onSubmit={handleQuickPlan}
-              className="grid items-center gap-2.5 rounded-[2.25rem] border border-white/30 bg-white/15 p-3 text-white shadow-[0_12px_36px_rgba(8,52,56,0.28)] backdrop-blur-2xl lg:grid-cols-12"
+              className="flex flex-nowrap items-center gap-2.5 overflow-x-auto rounded-full border border-white/30 bg-white/15 p-2.5 text-white shadow-[0_12px_36px_rgba(8,52,56,0.28)] backdrop-blur-2xl [scrollbar-width:none] md:grid md:grid-cols-[1fr_1.15fr_1.15fr_1fr_auto] md:overflow-visible"
             >
               {/* FROM */}
-              <label className="flex h-11 items-center gap-2 rounded-full border border-white/25 bg-white/15 px-4 backdrop-blur-md lg:col-span-2">
-                <Plane className="h-4 w-4 shrink-0 text-white" />
-                <input
-                  type="text"
-                  value={origin}
-                  onChange={(e) => setOrigin(e.target.value)}
-                  placeholder="From"
-                  className="w-full bg-transparent text-sm font-medium text-white outline-none placeholder:text-white/70"
-                />
-              </label>
+              <span className="btn-red-beam shrink-0">
+                <label className="flex h-11 min-w-[140px] items-center gap-2 rounded-full border border-white/25 bg-[#0E4D52]/35 px-4 backdrop-blur-md">
+                  <Plane className="h-4 w-4 shrink-0 text-white" />
+                  <input
+                    type="text"
+                    value={origin}
+                    onChange={(e) => setOrigin(e.target.value)}
+                    placeholder="From"
+                    className="w-full bg-transparent text-sm font-medium text-white outline-none placeholder:text-white/75"
+                  />
+                </label>
+              </span>
 
               {/* TO */}
-              <label className="flex h-11 items-center gap-2 rounded-full border border-white/25 bg-white/15 px-4 backdrop-blur-md lg:col-span-3">
-                <MapPin className="h-4 w-4 shrink-0 text-white" />
-                <input
-                  type="text"
-                  value={destination}
-                  onChange={(e) => setDestination(e.target.value)}
-                  placeholder="To (Destination)"
-                  className="w-full bg-transparent text-sm font-medium text-white outline-none placeholder:text-white/70"
-                />
-              </label>
+              <span className="btn-red-beam shrink-0">
+                <label className="flex h-11 min-w-[165px] items-center gap-2 rounded-full border border-white/25 bg-[#0E4D52]/35 px-4 backdrop-blur-md">
+                  <MapPin className="h-4 w-4 shrink-0 text-white" />
+                  <input
+                    type="text"
+                    value={destination}
+                    onChange={(e) => setDestination(e.target.value)}
+                    placeholder="To (Destination)"
+                    className="w-full bg-transparent text-sm font-medium text-white outline-none placeholder:text-white/75"
+                  />
+                </label>
+              </span>
 
               {/* PICK DATES DROPDOWN */}
-              <div className="relative lg:col-span-3">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setOpenMenu((prev) => (prev === "dates" ? null : "dates"))
-                  }
-                  className="flex h-11 w-full items-center gap-2 rounded-full border border-white/25 bg-white/15 px-4 text-left text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/25"
-                >
-                  <Calendar className="h-4 w-4 shrink-0" />
-                  <span className="truncate">
-                    {startDate && endDate
-                      ? `${shortDate(startDate)} – ${shortDate(endDate)}`
-                      : "Pick dates"}
-                  </span>
-                </button>
+              <div className="relative shrink-0">
+                <span className="btn-red-beam w-full">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenMenu((prev) => (prev === "dates" ? null : "dates"))
+                    }
+                    className="flex h-11 w-full min-w-[160px] items-center gap-2 rounded-full border border-white/25 bg-[#0E4D52]/35 px-4 text-left text-sm font-medium text-white backdrop-blur-md transition hover:bg-[#0E4D52]/50"
+                  >
+                    <Calendar className="h-4 w-4 shrink-0" />
+                    <span className="truncate whitespace-nowrap">
+                      {startDate && endDate
+                        ? `${shortDate(startDate)} – ${shortDate(endDate)}`
+                        : "Pick dates"}
+                    </span>
+                  </button>
+                </span>
 
                 <AnimatePresence>
                   {openMenu === "dates" && (
@@ -298,21 +304,23 @@ export const LandingPage: React.FC = () => {
               </div>
 
               {/* TRAVELERS STEPPER DROPDOWN */}
-              <div className="relative lg:col-span-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setOpenMenu((prev) =>
-                      prev === "travelers" ? null : "travelers"
-                    )
-                  }
-                  className="flex h-11 w-full items-center gap-2 rounded-full border border-white/25 bg-white/15 px-4 text-left text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/25"
-                >
-                  <Users className="h-4 w-4 shrink-0" />
-                  <span className="truncate">
-                    {travelers} {travelers === 1 ? "Traveler" : "Travelers"}
-                  </span>
-                </button>
+              <div className="relative shrink-0">
+                <span className="btn-red-beam w-full">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenMenu((prev) =>
+                        prev === "travelers" ? null : "travelers"
+                      )
+                    }
+                    className="flex h-11 w-full min-w-[140px] items-center gap-2 rounded-full border border-white/25 bg-[#0E4D52]/35 px-4 text-left text-sm font-medium text-white backdrop-blur-md transition hover:bg-[#0E4D52]/50"
+                  >
+                    <Users className="h-4 w-4 shrink-0" />
+                    <span className="truncate whitespace-nowrap">
+                      {travelers} {travelers === 1 ? "Traveler" : "Travelers"}
+                    </span>
+                  </button>
+                </span>
 
                 <AnimatePresence>
                   {openMenu === "travelers" && (
@@ -362,10 +370,10 @@ export const LandingPage: React.FC = () => {
               </div>
 
               {/* PLAN NOW */}
-              <span className="btn-red-beam w-full lg:col-span-2">
+              <span className="btn-red-beam shrink-0">
                 <button
                   type="submit"
-                  className="inline-flex h-11 w-full items-center justify-center rounded-full bg-[#083438]/95 px-5 text-sm font-bold text-white transition hover:bg-[#083438]"
+                  className="inline-flex h-11 whitespace-nowrap items-center justify-center rounded-full bg-[#083438]/95 px-7 text-sm font-bold text-white transition hover:bg-[#083438]"
                 >
                   Plan Now
                 </button>
