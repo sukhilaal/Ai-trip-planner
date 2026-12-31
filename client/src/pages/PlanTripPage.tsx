@@ -6,10 +6,10 @@ import { z } from "zod";
 import {
   AlertCircle,
   CheckCircle2,
-  Coins,
   Loader2,
   Sparkles,
 } from "lucide-react";
+import { CoinIcon } from "@/components/CoinIcon";
 import { api, getApiErrorMessage } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import { Trip } from "@/types";
@@ -206,9 +206,9 @@ export const PlanTripPage: React.FC = () => {
             Tell us your preferences and our 5 AI agents will build a complete plan.
           </p>
         </div>
-        <Badge className="w-fit gap-1.5 bg-amber-100 px-3 py-1.5 text-sm text-amber-900">
-          <Coins className="h-4 w-4" />
-          Cost: 50 coins • Balance: {user?.coinBalance ?? 0}
+        <Badge className="w-fit gap-1.5 bg-[#F5A623]/15 px-3 py-1.5 text-sm text-[#0E4D52]">
+          <CoinIcon className="h-4 w-4 text-[#F5A623]" />
+          Cost: 50 • Remaining: {user?.coinBalance ?? 0}
         </Badge>
       </div>
 

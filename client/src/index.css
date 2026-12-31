@@ -4,24 +4,24 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
+    --background: 48 33% 97%;
+    --foreground: 184 55% 15%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --primary: 173 80% 28%;
+    --card-foreground: 184 55% 15%;
+    --primary: 184 71% 19%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 94%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 45%;
-    --accent: 28 92% 54%;
+    --secondary: 46 35% 92%;
+    --secondary-foreground: 184 71% 19%;
+    --muted: 46 28% 93%;
+    --muted-foreground: 184 18% 38%;
+    --accent: 37 91% 55%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 84% 60%;
+    --destructive: 0 84% 58%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 32% 90%;
-    --input: 214 32% 88%;
-    --ring: 173 80% 28%;
-    --radius: 0.75rem;
+    --border: 42 22% 86%;
+    --input: 42 22% 84%;
+    --ring: 184 71% 19%;
+    --radius: 1rem;
   }
 
   html {
@@ -38,16 +38,101 @@
     overflow-x: hidden;
   }
 
-  h1, h2, h3, h4 {
-    @apply font-display tracking-tight;
+  h1, h2, h3 {
+    @apply font-display tracking-wide;
   }
 
   ::selection {
-    @apply bg-primary/15 text-primary;
+    background: rgba(245, 166, 35, 0.25);
+    color: #0e4d52;
   }
 }
 
+/* Running red strip border beam on hover + ambient glow */
+@keyframes spin-beam {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.btn-red-beam {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 9999px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.35s ease;
+}
+
+.btn-red-beam::before {
+  content: "";
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 240deg,
+    #ef4444 290deg,
+    #ff6b6b 325deg,
+    transparent 360deg
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  animation: spin-beam 2.1s linear infinite;
+}
+
+.btn-red-beam:hover::before {
+  opacity: 1;
+}
+
+.btn-red-beam:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px rgba(239, 68, 68, 0.38), 0 8px 24px rgba(14, 77, 82, 0.28);
+}
+
+.btn-red-beam > * {
+  position: relative;
+  z-index: 1;
+  border-radius: 9999px;
+}
+
+/* Frosted glass surface */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 8px 36px rgba(8, 52, 56, 0.22);
+}
+
+.glass-card-light {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 12px 34px rgba(14, 77, 82, 0.1);
+}
+
+/* 3D Globe spin animation */
+@keyframes globe-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.globe-land-track {
+  animation: globe-scroll 7s linear infinite;
+}
+
 .leaflet-container {
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   z-index: 1;
 }

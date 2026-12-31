@@ -5,8 +5,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
+        sans: ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
+        display: ["Caveat Brush", "Architects Daughter", "cursive"],
+        hand: ["Architects Daughter", "Caveat Brush", "cursive"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -37,6 +38,19 @@ export default {
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
+        },
+        ocean: {
+          DEFAULT: "#0E4D52",
+          light: "#15686F",
+          dark: "#083438",
+        },
+        amberwarm: {
+          DEFAULT: "#F5A623",
+          dark: "#DD8F0E",
+        },
+        limefresh: {
+          DEFAULT: "#78C81E",
+          dark: "#63A915",
         },
       },
       borderRadius: {

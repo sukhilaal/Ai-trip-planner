@@ -3,10 +3,10 @@ import { useQuery } from "@tanstack/react-query";
 import {
   AlertCircle,
   CheckCircle2,
-  Coins,
   Loader2,
   ShieldCheck,
 } from "lucide-react";
+import { CoinIcon } from "@/components/CoinIcon";
 import { Link, useNavigate } from "react-router-dom";
 import { api, getApiErrorMessage } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
@@ -134,9 +134,9 @@ export const BuyCoinsPage: React.FC = () => {
           coins are credited only after server-side signature verification.
         </p>
         {user && (
-          <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-4 py-1.5 text-sm font-semibold text-amber-900">
-            <Coins className="h-4 w-4 text-amber-600" />
-            Current balance: {user.coinBalance} coins
+          <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#F5A623]/40 bg-[#F5A623]/12 px-4 py-1.5 text-sm font-semibold text-[#0E4D52]">
+            <CoinIcon className="h-4 w-4 text-[#F5A623]" />
+            Remaining credits: {user.coinBalance}
           </div>
         )}
       </div>
@@ -188,9 +188,9 @@ export const BuyCoinsPage: React.FC = () => {
                   <p className="font-display text-4xl font-extrabold">
                     {formatCurrency(pkg.priceInINR, "INR")}
                   </p>
-                  <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-amber-700">
-                    <Coins className="h-4 w-4" />
-                    {pkg.coins} Trip Coins ({Math.floor(pkg.coins / 50)} trips)
+                  <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-[#0E4D52]">
+                    <CoinIcon className="h-4 w-4 text-[#F5A623]" />
+                    {pkg.coins} Coins ({Math.floor(pkg.coins / 50)} trips)
                   </p>
                 </div>
 

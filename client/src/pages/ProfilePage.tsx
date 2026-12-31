@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { CheckCircle2, Coins, Loader2, Shield, User } from "lucide-react";
+import { CheckCircle2, Loader2, Shield, User } from "lucide-react";
+import { CoinIcon } from "@/components/CoinIcon";
 import { api, getApiErrorMessage } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import { formatDate } from "@/lib/utils";
@@ -59,8 +60,8 @@ export const ProfilePage: React.FC = () => {
                   <Shield className="mr-1 h-3 w-3" />
                   {user.role}
                 </Badge>
-                <Badge className="bg-amber-100 text-amber-900">
-                  <Coins className="mr-1 h-3 w-3" />
+                <Badge className="bg-[#F5A623]/15 text-[#0E4D52]">
+                  <CoinIcon className="mr-1 h-3.5 w-3.5 text-[#F5A623]" />
                   {user.coinBalance} coins
                 </Badge>
               </div>

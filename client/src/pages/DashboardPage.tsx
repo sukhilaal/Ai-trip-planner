@@ -4,13 +4,13 @@ import { useQuery } from "@tanstack/react-query";
 import {
   ArrowRight,
   Calendar,
-  Coins,
   Compass,
   Map,
   Plus,
   Sparkles,
   Wallet,
 } from "lucide-react";
+import { CoinIcon } from "@/components/CoinIcon";
 import { api } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import { Trip } from "@/types";
@@ -74,8 +74,8 @@ export const DashboardPage: React.FC = () => {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardContent className="flex items-center gap-4 p-5">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
-              <Coins className="h-6 w-6" />
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F5A623]/15 text-[#0E4D52]">
+              <CoinIcon className="h-6 w-6 text-[#F5A623]" />
             </div>
             <div>
               <p className="text-xs font-medium text-muted-foreground">Available Coins</p>
@@ -192,7 +192,7 @@ export const DashboardPage: React.FC = () => {
       {/* Quick Actions */}
       <div className="grid gap-4 sm:grid-cols-3">
         <Link to="/coins" className="rounded-2xl border bg-card p-5 transition hover:shadow-md">
-          <Coins className="mb-2 h-6 w-6 text-amber-600" />
+          <CoinIcon className="mb-2 h-6 w-6 text-[#F5A623]" />
           <p className="font-semibold">Buy Trip Coins</p>
           <p className="mt-1 text-sm text-muted-foreground">
             ₹199 for 500 coins via secure Razorpay checkout.
