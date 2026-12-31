@@ -19,26 +19,11 @@ import { AdminDashboardPage } from "@/pages/AdminDashboardPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 
 export const App: React.FC = () => {
-  const [showSplash, setShowSplash] = useState<boolean>(() => {
-    try {
-      return sessionStorage.getItem("trip-ai-splash-seen") !== "1";
-    } catch {
-      return true;
-    }
-  });
-
-  const handleFinishSplash = () => {
-    try {
-      sessionStorage.setItem("trip-ai-splash-seen", "1");
-    } catch {
-      // ignore storage errors
-    }
-    setShowSplash(false);
-  };
+  const [showSplash, setShowSplash] = useState(true);
 
   return (
     <AuthProvider>
-      {showSplash && <RunwaySplash onFinish={handleFinishSplash} />}
+      {showSplash && <RunwaySplash onFinish={() => setShowSplash(false)} />}
       <BrowserRouter>
         <Layout>
           <Routes>

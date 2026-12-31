@@ -207,7 +207,7 @@ export const LandingPage: React.FC = () => {
             <form
               ref={barRef}
               onSubmit={handleQuickPlan}
-              className="flex flex-nowrap items-center gap-2.5 overflow-x-auto rounded-full border border-white/30 bg-white/15 p-2.5 text-white shadow-[0_12px_36px_rgba(8,52,56,0.28)] backdrop-blur-2xl [scrollbar-width:none] md:grid md:grid-cols-[1fr_1.15fr_1.15fr_1fr_auto] md:overflow-visible"
+              className="flex flex-nowrap items-center gap-2.5 overflow-x-auto rounded-full border border-white/30 bg-white/15 p-2.5 text-white shadow-[0_12px_36px_rgba(8,52,56,0.28)] backdrop-blur-md [scrollbar-width:none] md:grid md:grid-cols-[1fr_1.15fr_1.15fr_1fr_auto] md:overflow-visible"
             >
               {/* FROM */}
               <span className="btn-red-beam shrink-0">
