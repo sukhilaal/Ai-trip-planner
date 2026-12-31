@@ -35,9 +35,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const [mobileOpen, setMobileOpen] = useState(false);
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
-      return localStorage.getItem("trip-ai-theme") === "dark";
+      return localStorage.getItem("trip-ai-theme") !== "light";
     } catch {
-      return false;
+      return true;
     }
   });
 
