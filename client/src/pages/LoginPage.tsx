@@ -11,7 +11,7 @@ export const LoginPage: React.FC = () => {
   const { user, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = (location.state as { from?: string } | null)?.from || "/dashboard";
+  const from = (location.state as { from?: string } | null)?.from || "/";
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
