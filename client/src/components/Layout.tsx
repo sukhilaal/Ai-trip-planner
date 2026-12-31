@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Compass,
   LayoutDashboard,
@@ -75,6 +75,44 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const isRouteActive = (to: string) =>
     to === "/" ? location.pathname === "/" : location.pathname.startsWith(to);
 
+  const navRef = useRef<HTMLElement | null>(null);
+  const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [pillStyle, setPillStyle] = useState<{ left: number; width: number; opacity: number }>({
+    left: 0,
+    width: 0,
+    opacity: 0,
+  });
+
+  useLayoutEffect(() => {
+    const activeItem = visibleNav.find((item) => isRouteActive(item.to));
+    const el = activeItem ? itemRefs.current[activeItem.to] : null;
+    if (el) {
+      setPillStyle({
+        left: el.offsetLeft,
+        width: el.offsetWidth,
+        opacity: 1,
+      });
+    } else {
+      setPillStyle((prev) => ({ ...prev, opacity: 0 }));
+    }
+  }, [location.pathname, user]);
+
+  useEffect(() => {
+    const onResize = () => {
+      const activeItem = visibleNav.find((item) => isRouteActive(item.to));
+      const el = activeItem ? itemRefs.current[activeItem.to] : null;
+      if (el) {
+        setPillStyle({
+          left: el.offsetLeft,
+          width: el.offsetWidth,
+          opacity: 1,
+        });
+      }
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [location.pathname, user]);
+
   return (
     <div className="flex min-h-screen flex-col bg-[#FAF9F5]">
       {/* Floating curvy transparent frosted-glass navbar */}
@@ -85,53 +123,55 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             <AnimatedGlobeLogo size={36} showWordmark />
           </Link>
 
-          <LayoutGroup id="main-nav">
-            <nav className="hidden h-full items-center gap-1 md:flex">
-              {visibleNav.map((item) => {
-                const active = isRouteActive(item.to);
-                return (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    className={cn(
-                      "relative flex h-9 items-center whitespace-nowrap rounded-full border border-transparent px-2.5 text-xs font-medium transition-colors duration-200 lg:px-3.5 lg:text-sm",
-                      active ? "text-white" : "text-white/75 hover:text-white"
-                    )}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="activeNavPill"
-                        transition={{
-                          type: "tween",
-                          duration: 0.22,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                        style={{ willChange: "transform" }}
-                        className="pointer-events-none absolute -inset-[1px] -z-10 rounded-full border border-white/30 bg-white/15 shadow-[0_0_16px_rgba(255,255,255,0.12)]"
-                      />
-                    )}
-                    <span className="relative z-10">{item.label}</span>
-                  </NavLink>
-                );
-              })}
-              {user?.role === "ADMIN" && (
+          <nav
+            ref={navRef}
+            className="relative hidden h-full items-center gap-1 md:flex"
+          >
+            {/* Pure CSS GPU-composited sliding capsule — never drops frames even when mounting heavy routes */}
+            <span
+              aria-hidden="true"
+              style={{
+                transform: `translate3d(${pillStyle.left}px, -50%, 0)`,
+                width: `${pillStyle.width}px`,
+                opacity: pillStyle.opacity,
+              }}
+              className="pointer-events-none absolute left-0 top-1/2 z-0 h-9 rounded-full border border-white/30 bg-white/15 shadow-[0_0_16px_rgba(255,255,255,0.14)] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+            />
+            {visibleNav.map((item) => {
+              const active = isRouteActive(item.to);
+              return (
                 <NavLink
-                  to="/admin"
-                  className={({ isActive }) =>
-                    cn(
-                      "relative inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition-colors",
-                      isActive
-                        ? "border border-white/30 bg-white/20 text-white"
-                        : "text-[#FDE68A] hover:bg-white/10"
-                    )
-                  }
+                  key={item.to}
+                  to={item.to}
+                  ref={(node) => {
+                    itemRefs.current[item.to] = node;
+                  }}
+                  className={cn(
+                    "relative z-10 flex h-9 items-center whitespace-nowrap rounded-full px-2.5 text-xs font-medium transition-colors duration-200 lg:px-3.5 lg:text-sm",
+                    active ? "text-white" : "text-white/75 hover:text-white"
+                  )}
                 >
-                  <ShieldCheck className="h-4 w-4" />
-                  Admin
+                  {item.label}
                 </NavLink>
-              )}
-            </nav>
-          </LayoutGroup>
+              );
+            })}
+            {user?.role === "ADMIN" && (
+              <NavLink
+                to="/admin"
+                className={({ isActive }) =>
+                  cn(
+                    "relative z-10 inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition-colors",
+                    isActive
+                      ? "border border-white/30 bg-white/20 text-white"
+                      : "text-[#FDE68A] hover:bg-white/10"
+                  )
+                }
+              >
+                <ShieldCheck className="h-4 w-4" />
+                Admin
+              </NavLink>
+            )}
+          </nav>
 
           <div className="hidden shrink-0 items-center gap-2 md:flex">
             <button
