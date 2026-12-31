@@ -32,6 +32,9 @@ Follow these rules on EVERY UI change in Trip AI:
 - Never allow navbar items to wrap or shift width (`whitespace-nowrap shrink-0`).
 - Use Framer Motion `layoutId="activeNavPill"` for sliding active nav tabs and `AnimatePresence` fade/slide transitions between routes.
 
-## 6. Minimal Coin Icon & Clean Copy
+## 6. Three.js Smooth Rounded Image Boundaries
+- Use `<ThreePlaceImage />` for featured destination and hero imagery to render smooth SDF-rounded organic edges with subtle WebGL hover ripple (with automatic graceful `<img>` fallback).
+
+## 7. Minimal Coin Icon & Clean Copy
 - Use `<CoinIcon />` (minimal single-line geometric coin mark) consistently across the navbar credit balance, wallet, dashboard, and payment cards.
 - **Never** add cluttered tech badges, benchmark strips, or developer jargon (e.g., no "LangGraph", "HMAC-SHA256", "HTTP-only cookies", or marketing badge bars in the hero).

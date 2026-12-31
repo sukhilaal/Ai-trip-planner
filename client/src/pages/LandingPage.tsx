@@ -15,6 +15,7 @@ import { useAuth } from "@/context/AuthContext";
 import { CoinPackage } from "@/types";
 import { formatCurrency } from "@/lib/utils";
 import { CoinIcon } from "@/components/CoinIcon";
+import { ThreePlaceImage } from "@/components/ThreePlaceImage";
 
 const steps = [
   {
@@ -165,11 +166,11 @@ export const LandingPage: React.FC = () => {
                 opacity="0.7"
               />
             </svg>
-            <div className="glass-panel relative overflow-hidden rounded-[2rem] p-2.5 shadow-2xl">
-              <img
+            <div className="glass-panel relative overflow-hidden rounded-[2.2rem] p-2.5 shadow-2xl">
+              <ThreePlaceImage
                 src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80"
                 alt="Scenic mountain lake travel"
-                className="h-72 w-full rounded-[1.5rem] object-cover sm:h-80 md:h-[340px]"
+                className="h-72 w-full sm:h-80 md:h-[340px]"
               />
             </div>
           </motion.div>
@@ -309,15 +310,15 @@ export const LandingPage: React.FC = () => {
               >
                 <Link
                   to="/guides"
-                  className="group relative block overflow-hidden rounded-3xl shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                  className="group relative block overflow-hidden rounded-[2.2rem] shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
                 >
-                  <img
+                  <ThreePlaceImage
                     src={dest.image}
                     alt={dest.name}
-                    className="h-72 w-full object-cover transition duration-700 ease-out group-hover:scale-105"
+                    className="h-72 w-full"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#083438]/85 via-transparent to-transparent" />
-                  <p className="absolute bottom-5 left-5 font-display text-4xl text-white">
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#083438]/85 via-transparent to-transparent" />
+                  <p className="pointer-events-none absolute bottom-5 left-5 font-display text-4xl text-white">
                     {dest.name}
                   </p>
                 </Link>
