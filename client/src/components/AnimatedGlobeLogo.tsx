@@ -118,12 +118,12 @@ export const AnimatedGlobeLogo: React.FC<AnimatedGlobeLogoProps> = ({
             Trip AI
           </motion.span>
 
-          {/* Straight plane + warm exhaust heat-wave streak */}
+          {/* Straight plane + animated hot-air wave exhaust trail */}
           <motion.div
             className="pointer-events-none absolute top-1/2 flex -translate-y-1/2 items-center"
-            initial={{ x: -24, opacity: 0 }}
+            initial={{ x: -34, opacity: 0 }}
             animate={{
-              x: [-18, 92, 118],
+              x: [-34, 92, 118],
               opacity: [0, 1, 0],
             }}
             transition={{
@@ -133,31 +133,74 @@ export const AnimatedGlobeLogo: React.FC<AnimatedGlobeLogoProps> = ({
               ease: "easeInOut",
             }}
           >
-            {/* Wavy hot-air exhaust ribbon */}
+            {/* Undulating animated hot-air waves trailing behind the plane */}
             <svg
-              viewBox="0 0 38 14"
-              className="h-3.5 w-9 -mr-1"
+              viewBox="0 0 60 18"
+              className="mr-[-3px] h-4 w-14 overflow-visible"
               fill="none"
             >
-              <path
-                d="M0 7 Q6 2 12 7 T24 7 T38 7"
+              <motion.path
+                d="M0 9 Q7.5 2 15 9 T30 9 T45 9 T60 9"
                 stroke="#FDE68A"
-                strokeWidth="2"
+                strokeWidth="2.1"
                 strokeLinecap="round"
-                opacity="0.85"
+                animate={{
+                  d: [
+                    "M0 9 Q7.5 2 15 9 T30 9 T45 9 T60 9",
+                    "M0 9 Q7.5 16 15 9 T30 9 T45 9 T60 9",
+                    "M0 9 Q7.5 2 15 9 T30 9 T45 9 T60 9",
+                  ],
+                  opacity: [0.95, 0.65, 0.95],
+                }}
+                transition={{
+                  duration: 0.7,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
               />
-              <path
-                d="M4 10 Q10 6 16 10 T28 10 T38 9"
+              <motion.path
+                d="M4 12 Q11 6 18 12 T32 12 T46 11 T60 9.5"
                 stroke="#FFFFFF"
-                strokeWidth="1.2"
+                strokeWidth="1.25"
                 strokeLinecap="round"
-                opacity="0.6"
+                animate={{
+                  d: [
+                    "M4 12 Q11 6 18 12 T32 12 T46 11 T60 9.5",
+                    "M4 6 Q11 12 18 6 T32 6 T46 7 T60 8.5",
+                    "M4 12 Q11 6 18 12 T32 12 T46 11 T60 9.5",
+                  ],
+                  opacity: [0.7, 0.35, 0.7],
+                }}
+                transition={{
+                  duration: 0.55,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              />
+              <motion.path
+                d="M10 6 Q18 12 26 6 T42 6 T60 8.5"
+                stroke="#F5A623"
+                strokeWidth="1.1"
+                strokeLinecap="round"
+                animate={{
+                  d: [
+                    "M10 6 Q18 12 26 6 T42 6 T60 8.5",
+                    "M10 12 Q18 6 26 12 T42 12 T60 9.5",
+                    "M10 6 Q18 12 26 6 T42 6 T60 8.5",
+                  ],
+                  opacity: [0.75, 0.3, 0.75],
+                }}
+                transition={{
+                  duration: 0.62,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
               />
             </svg>
             {/* Straight right-facing plane */}
             <svg
               viewBox="0 0 24 24"
-              className="h-4 w-4 rotate-90 text-white drop-shadow-[0_0_6px_rgba(245,166,35,0.8)]"
+              className="h-4 w-4 rotate-90 text-white drop-shadow-[0_0_8px_rgba(245,166,35,0.9)]"
               fill="currentColor"
             >
               <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
