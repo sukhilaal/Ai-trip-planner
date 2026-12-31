@@ -19,6 +19,7 @@ import { CoinPackage } from "@/types";
 import { formatCurrency } from "@/lib/utils";
 import { CoinIcon } from "@/components/CoinIcon";
 import { ThreePlaceImage } from "@/components/ThreePlaceImage";
+import { GlassDateRangeCalendar } from "@/components/GlassDateRangeCalendar";
 
 const steps = [
   {
@@ -263,43 +264,17 @@ export const LandingPage: React.FC = () => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 6, scale: 0.98 }}
                       transition={{ duration: 0.16 }}
-                      className="absolute left-0 top-14 z-50 w-72 space-y-3 rounded-3xl border border-white/40 bg-[#0E4D52]/95 p-4 text-white shadow-2xl backdrop-blur-2xl"
+                      className="absolute left-0 top-14 z-50"
                     >
-                      <div>
-                        <label className="mb-1 block text-xs font-medium text-white/75">
-                          Start Date
-                        </label>
-                        <input
-                          type="date"
-                          value={startDate}
-                          min={today}
-                          onChange={(e) => {
-                            const val = e.target.value;
-                            setStartDate(val);
-                            if (endDate < val) setEndDate(val);
-                          }}
-                          className="h-10 w-full rounded-xl border border-white/25 bg-white/15 px-3 text-sm text-white outline-none [color-scheme:dark]"
-                        />
-                      </div>
-                      <div>
-                        <label className="mb-1 block text-xs font-medium text-white/75">
-                          End Date
-                        </label>
-                        <input
-                          type="date"
-                          value={endDate}
-                          min={startDate || today}
-                          onChange={(e) => setEndDate(e.target.value)}
-                          className="h-10 w-full rounded-xl border border-white/25 bg-white/15 px-3 text-sm text-white outline-none [color-scheme:dark]"
-                        />
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setOpenMenu(null)}
-                        className="h-9 w-full rounded-full bg-white/20 text-xs font-bold text-white transition hover:bg-white/30"
-                      >
-                        Done
-                      </button>
+                      <GlassDateRangeCalendar
+                        startDate={startDate}
+                        endDate={endDate}
+                        onChange={(s, e) => {
+                          setStartDate(s);
+                          setEndDate(e);
+                        }}
+                        onClose={() => setOpenMenu(null)}
+                      />
                     </motion.div>
                   )}
                 </AnimatePresence>
