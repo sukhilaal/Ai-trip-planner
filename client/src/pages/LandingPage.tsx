@@ -87,141 +87,124 @@ export const LandingPage: React.FC = () => {
 
   return (
     <div className="bg-[#FAF9F5]">
-      {/* ================= HERO (Reference Teal + Amber Torn Split) ================= */}
-      <section className="relative overflow-hidden bg-[#0E4D52] text-white">
-        {/* Right-side golden amber organic shape */}
-        <div
-          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[48%] bg-[#F5A623] md:block"
-          style={{
-            clipPath: "polygon(28% 0, 100% 0, 100% 100%, 0% 100%, 10% 62%, 4% 34%)",
-          }}
-        />
+      {/* ================= FLOATING GLASS HERO BLOCK ================= */}
+      <section className="relative overflow-hidden px-4 pb-10 pt-6 sm:px-6 md:pt-8">
+        {/* Soft ambient backdrop glow behind the floating hero */}
+        <div className="pointer-events-none absolute left-10 top-0 h-80 w-80 rounded-full bg-[#0E4D52]/20 blur-3xl" />
+        <div className="pointer-events-none absolute right-10 top-10 h-96 w-96 rounded-full bg-[#F5A623]/25 blur-3xl" />
 
-        {/* Ambient glow orbs */}
-        <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#1d8e96]/35 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-12 right-24 h-72 w-72 rounded-full bg-[#F5A623]/30 blur-3xl" />
-
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-28 pt-14 sm:px-6 md:grid-cols-12 md:pb-32 md:pt-16">
-          {/* Left: Clean Single-Color Freehand Title + Ambient Glass Button */}
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            className="md:col-span-6"
-          >
-            <p className="font-hand text-2xl text-white/90 sm:text-3xl">
-              Discover
-            </p>
-            <h1 className="mt-1 font-display text-6xl leading-[0.95] text-white sm:text-7xl md:text-8xl">
-              The World
-            </h1>
-
-            <div className="mt-10 flex flex-wrap items-center gap-5">
-              {/* Ambient glow wrapper + Running red strip border button */}
-              <div className="relative">
-                <div className="pointer-events-none absolute -inset-2 rounded-full bg-[#78C81E]/35 blur-xl" />
-                <span className="btn-red-beam relative">
-                  <Link
-                    to={user ? "/plan" : "/login"}
-                    className="inline-flex h-12 items-center gap-2 bg-[#78C81E] px-8 text-sm font-bold text-[#083438] shadow-lg transition hover:bg-[#86d62b]"
-                  >
-                    Get Started
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </span>
-              </div>
-
-              <div className="relative">
-                <div className="pointer-events-none absolute -inset-2 rounded-full bg-white/15 blur-lg" />
-                <span className="btn-red-beam relative">
-                  <Link
-                    to="/guides"
-                    className="glass-panel inline-flex h-12 items-center gap-2 px-7 text-sm font-semibold text-white transition hover:bg-white/25"
-                  >
-                    Explore Guides
-                  </Link>
-                </span>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right: Scenic Traveler Visual */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex justify-center md:col-span-6"
-          >
-            {/* Dashed flight arc */}
-            <svg
-              viewBox="0 0 260 100"
-              className="pointer-events-none absolute -left-8 -top-6 hidden h-24 w-60 md:block"
-              fill="none"
-            >
-              <path
-                d="M10 80 Q 120 -10 245 35"
-                stroke="#FFFFFF"
-                strokeWidth="2"
-                strokeDasharray="6 6"
-                opacity="0.7"
-              />
-            </svg>
-            <div className="glass-panel relative overflow-hidden rounded-[2.2rem] p-2.5 shadow-2xl">
-              <ThreePlaceImage
-                src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80"
-                alt="Scenic mountain lake travel"
-                className="h-72 w-full sm:h-80 md:h-[340px]"
-              />
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Floating Glass Quick-Start Bar */}
-        <div className="relative z-10 mx-auto -mt-16 max-w-4xl px-4 sm:px-6">
-          <form
-            onSubmit={handleQuickPlan}
-            className="glass-card-light grid items-center gap-3 rounded-2xl p-3 text-[#0E4D52] shadow-2xl sm:grid-cols-4 sm:p-4"
-          >
-            <label className="flex items-center gap-2.5 rounded-xl bg-white/80 px-3.5 py-2.5">
-              <MapPin className="h-4 w-4 shrink-0 text-[#0E4D52]" />
-              <input
-                type="text"
-                value={destQuery}
-                onChange={(e) => setDestQuery(e.target.value)}
-                placeholder="Location"
-                className="w-full bg-transparent text-sm font-medium outline-none placeholder:text-[#0E4D52]/50"
-              />
-            </label>
-            <div className="flex items-center gap-2.5 rounded-xl bg-white/80 px-3.5 py-2.5 text-sm text-[#0E4D52]/75">
-              <Calendar className="h-4 w-4 shrink-0 text-[#0E4D52]" />
-              <span>Pick dates</span>
-            </div>
-            <div className="flex items-center gap-2.5 rounded-xl bg-white/80 px-3.5 py-2.5 text-sm text-[#0E4D52]/75">
-              <Users className="h-4 w-4 shrink-0 text-[#0E4D52]" />
-              <span>Travelers</span>
-            </div>
-            <span className="btn-red-beam w-full">
-              <button
-                type="submit"
-                className="inline-flex h-11 w-full items-center justify-center bg-[#0E4D52] px-5 text-sm font-bold text-white transition hover:bg-[#15686F]"
-              >
-                Plan Now
-              </button>
-            </span>
-          </form>
-        </div>
-
-        {/* Clean Wave Transition into Cream Canvas */}
-        <svg
-          viewBox="0 0 1440 70"
-          className="-mt-6 block w-full fill-[#FAF9F5]"
-          preserveAspectRatio="none"
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.75rem] border border-white/25 bg-[#0E4D52] shadow-[0_28px_80px_rgba(14,77,82,0.32)]"
         >
-          <path d="M0,40 C240,85 480,0 720,35 C960,70 1200,5 1440,35 L1440,70 L0,70 Z" />
-        </svg>
+          {/* Curved Golden Amber organic accent */}
+          <div
+            className="pointer-events-none absolute inset-y-0 right-0 hidden w-[46%] rounded-l-[5rem] bg-[#F5A623] md:block"
+            style={{
+              clipPath: "ellipse(105% 120% at 100% 50%)",
+            }}
+          />
+
+          {/* Ambient inner glass glows */}
+          <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#2fa4ab]/35 blur-3xl" />
+          <div className="pointer-events-none absolute bottom-0 right-24 h-72 w-72 rounded-full bg-[#FDE68A]/35 blur-3xl" />
+          <div className="pointer-events-none absolute inset-0 bg-white/[0.04] backdrop-blur-[2px]" />
+
+          <div className="relative grid items-center gap-10 px-6 pb-10 pt-12 sm:px-10 md:grid-cols-12 md:pb-12 md:pt-14">
+            {/* Left: Single-Color Freehand Title + Ambient Glass Buttons */}
+            <div className="md:col-span-6">
+              <p className="font-hand text-2xl text-white/90 sm:text-3xl">
+                Discover
+              </p>
+              <h1 className="mt-1 font-display text-6xl leading-[0.95] text-white sm:text-7xl md:text-8xl">
+                The World
+              </h1>
+
+              <div className="mt-10 flex flex-wrap items-center gap-5">
+                <div className="relative">
+                  <div className="pointer-events-none absolute -inset-2.5 rounded-full bg-white/20 blur-xl" />
+                  <span className="btn-red-beam relative">
+                    <Link
+                      to={user ? "/plan" : "/login"}
+                      className="inline-flex h-12 items-center gap-2 border border-white/35 bg-white/20 px-8 text-sm font-bold text-white shadow-lg backdrop-blur-xl transition hover:bg-white/30"
+                    >
+                      Get Started
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </span>
+                </div>
+
+                <div className="relative">
+                  <div className="pointer-events-none absolute -inset-2 rounded-full bg-[#F5A623]/20 blur-xl" />
+                  <span className="btn-red-beam relative">
+                    <Link
+                      to="/guides"
+                      className="inline-flex h-12 items-center gap-2 border border-white/25 bg-white/10 px-7 text-sm font-semibold text-white backdrop-blur-xl transition hover:bg-white/20"
+                    >
+                      Explore Guides
+                    </Link>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Three.js Smooth Rounded Floating Glass Image */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="relative flex justify-center md:col-span-6"
+            >
+              <div className="glass-panel relative w-full overflow-hidden rounded-[2.6rem] p-3 shadow-[0_24px_60px_rgba(8,52,56,0.35)]">
+                <ThreePlaceImage
+                  src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80"
+                  alt="Scenic mountain lake travel"
+                  className="h-72 w-full sm:h-80 md:h-[340px]"
+                />
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Inner Floating Frosted-Glass Quick Search Bar */}
+          <div className="relative z-10 px-5 pb-6 sm:px-10 sm:pb-8">
+            <form
+              onSubmit={handleQuickPlan}
+              className="grid items-center gap-3 rounded-[2rem] border border-white/30 bg-white/15 p-3 text-white shadow-[0_12px_36px_rgba(8,52,56,0.25)] backdrop-blur-2xl sm:grid-cols-4 sm:p-3.5"
+            >
+              <label className="flex items-center gap-2.5 rounded-full border border-white/20 bg-white/15 px-4 py-2.5 backdrop-blur-md">
+                <MapPin className="h-4 w-4 shrink-0 text-white" />
+                <input
+                  type="text"
+                  value={destQuery}
+                  onChange={(e) => setDestQuery(e.target.value)}
+                  placeholder="Location"
+                  className="w-full bg-transparent text-sm font-medium text-white outline-none placeholder:text-white/70"
+                />
+              </label>
+              <div className="flex items-center gap-2.5 rounded-full border border-white/20 bg-white/15 px-4 py-2.5 text-sm text-white/85 backdrop-blur-md">
+                <Calendar className="h-4 w-4 shrink-0 text-white" />
+                <span>Pick dates</span>
+              </div>
+              <div className="flex items-center gap-2.5 rounded-full border border-white/20 bg-white/15 px-4 py-2.5 text-sm text-white/85 backdrop-blur-md">
+                <Users className="h-4 w-4 shrink-0 text-white" />
+                <span>Travelers</span>
+              </div>
+              <span className="btn-red-beam w-full">
+                <button
+                  type="submit"
+                  className="inline-flex h-11 w-full items-center justify-center rounded-full bg-[#083438]/90 px-5 text-sm font-bold text-white backdrop-blur-md transition hover:bg-[#083438]"
+                >
+                  Plan Now
+                </button>
+              </span>
+            </form>
+          </div>
+        </motion.div>
       </section>
 
-      {/* ================= EASY STEPS (Reference 3-Card Band) ================= */}
+      {/* ================= EASY STEPS ================= */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
         <motion.div
           initial="hidden"
@@ -244,9 +227,9 @@ export const LandingPage: React.FC = () => {
               viewport={{ once: true, amount: 0.2 }}
               custom={i}
               variants={fadeUp}
-              className="glass-card-light rounded-2xl p-6 transition hover:-translate-y-1 hover:shadow-xl"
+              className="glass-card-light rounded-[2rem] p-7 transition duration-300 hover:-translate-y-1.5 hover:shadow-xl"
             >
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0E4D52] font-display text-xl text-white">
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0E4D52] font-display text-xl text-white">
                 {step.num}
               </span>
               <h3 className="mt-4 font-sans text-lg font-bold text-[#0E4D52]">
@@ -259,13 +242,12 @@ export const LandingPage: React.FC = () => {
           ))}
         </div>
 
-        {/* Amber highlight banner matching reference */}
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
           variants={fadeUp}
-          className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl bg-[#F5A623] px-7 py-6 text-[#0E4D52] shadow-md sm:flex-row"
+          className="mt-10 flex flex-col items-center justify-between gap-4 rounded-[2rem] bg-[#F5A623] px-8 py-6 text-[#0E4D52] shadow-lg sm:flex-row"
         >
           <p className="font-display text-3xl text-[#0E4D52] sm:text-4xl">
             Curated Tours and Custom Trips, Globally
@@ -273,7 +255,7 @@ export const LandingPage: React.FC = () => {
           <span className="btn-red-beam shrink-0">
             <Link
               to="/guides"
-              className="inline-flex h-10 items-center bg-white px-6 text-sm font-bold text-[#0E4D52]"
+              className="inline-flex h-10 items-center bg-white/95 px-6 text-sm font-bold text-[#0E4D52]"
             >
               Discover More
             </Link>
@@ -281,15 +263,13 @@ export const LandingPage: React.FC = () => {
         </motion.div>
       </section>
 
-      {/* ================= TRENDING DESTINATIONS (Freehand Place Names) ================= */}
+      {/* ================= TRENDING DESTINATIONS ================= */}
       <section className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <h2 className="font-display text-4xl text-[#0E4D52] sm:text-5xl">
-                Trending Destinations
-              </h2>
-            </div>
+            <h2 className="font-display text-4xl text-[#0E4D52] sm:text-5xl">
+              Trending Destinations
+            </h2>
             <Link
               to="/guides"
               className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0E4D52] transition hover:text-[#F5A623]"
@@ -310,7 +290,7 @@ export const LandingPage: React.FC = () => {
               >
                 <Link
                   to="/guides"
-                  className="group relative block overflow-hidden rounded-[2.2rem] shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                  className="group relative block overflow-hidden rounded-[2.4rem] shadow-md transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
                 >
                   <ThreePlaceImage
                     src={dest.image}
@@ -318,7 +298,7 @@ export const LandingPage: React.FC = () => {
                     className="h-72 w-full"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#083438]/85 via-transparent to-transparent" />
-                  <p className="pointer-events-none absolute bottom-5 left-5 font-display text-4xl text-white">
+                  <p className="pointer-events-none absolute bottom-5 left-6 font-display text-4xl text-white">
                     {dest.name}
                   </p>
                 </Link>
@@ -328,7 +308,7 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ================= PRICING / COIN PACKAGES (Scenic Glass Cards) ================= */}
+      {/* ================= PRICING / COIN PACKAGES ================= */}
       {coinPackages.length > 0 && (
         <section className="relative overflow-hidden py-24">
           <div
@@ -354,7 +334,7 @@ export const LandingPage: React.FC = () => {
                   viewport={{ once: true, amount: 0.2 }}
                   custom={i}
                   variants={fadeUp}
-                  className="glass-card-light flex flex-col justify-between rounded-[2rem] p-7 transition hover:-translate-y-1.5 hover:shadow-2xl"
+                  className="glass-card-light flex flex-col justify-between rounded-[2.25rem] p-7 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -366,8 +346,8 @@ export const LandingPage: React.FC = () => {
                       </span>
                     </div>
 
-                    <div className="mt-4 flex items-center gap-2 rounded-xl bg-[#0E4D52]/5 px-3.5 py-2.5 text-sm font-semibold text-[#0E4D52]">
-                      <CoinIcon className="h-5 w-5 text-[#F5A623]" />
+                    <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#0E4D52]/8 px-4 py-2.5 text-sm font-semibold text-[#0E4D52]">
+                      <CoinIcon className="h-5 w-5 text-[#0E4D52]" />
                       {pkg.coins} Coins
                     </div>
 
@@ -390,7 +370,7 @@ export const LandingPage: React.FC = () => {
                   <span className="btn-red-beam mt-7 w-full">
                     <Link
                       to="/coins"
-                      className="inline-flex h-11 w-full items-center justify-center bg-[#78C81E] text-sm font-bold text-[#083438] transition hover:bg-[#86d62b]"
+                      className="inline-flex h-11 w-full items-center justify-center rounded-full bg-[#0E4D52] text-sm font-bold text-white transition hover:bg-[#15686F]"
                     >
                       Book Now
                     </Link>
@@ -402,9 +382,9 @@ export const LandingPage: React.FC = () => {
         </section>
       )}
 
-      {/* ================= WHY CHOOSE US (Deep Teal Rounded Block) ================= */}
+      {/* ================= CTA ================= */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-[#0E4D52] px-8 py-14 text-white shadow-xl sm:px-14">
+        <div className="relative overflow-hidden rounded-[2.75rem] border border-white/20 bg-[#0E4D52] px-8 py-14 text-white shadow-[0_24px_60px_rgba(14,77,82,0.28)] sm:px-14">
           <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#F5A623]/25 blur-3xl" />
           <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
             <div className="max-w-xl">
@@ -419,7 +399,7 @@ export const LandingPage: React.FC = () => {
             <span className="btn-red-beam shrink-0">
               <Link
                 to={user ? "/plan" : "/login"}
-                className="inline-flex h-12 items-center gap-2 bg-[#78C81E] px-8 text-sm font-bold text-[#083438]"
+                className="inline-flex h-12 items-center gap-2 border border-white/30 bg-white/15 px-8 text-sm font-bold text-white backdrop-blur-xl transition hover:bg-white/25"
               >
                 <Compass className="h-4 w-4" />
                 {user ? "Plan a Trip" : "Get Started"}
