@@ -36,6 +36,16 @@
   body {
     @apply bg-background text-foreground font-sans;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Smooth GPU compositing for glass layers & animated transforms */
+  .glass-panel,
+  .glass-card-light,
+  .btn-red-beam {
+    transform: translateZ(0);
+    backface-visibility: hidden;
   }
 
   h1, h2, h3 {

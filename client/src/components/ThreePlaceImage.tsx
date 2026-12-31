@@ -100,11 +100,42 @@ export const ThreePlaceImage: React.FC<ThreePlaceImageProps> = ({
       scene.add(mesh);
 
       let targetHover = 0;
+      let isAnimating = false;
+      const start = performance.now();
+
+      const renderFrame = (now: number) => {
+        if (disposed || !renderer) {
+          isAnimating = false;
+          return;
+        }
+        uniforms.uTime.value = (now - start) * 0.001;
+        uniforms.uHover.value += (targetHover - uniforms.uHover.value) * 0.1;
+        renderer.render(scene, camera);
+
+        const settled = Math.abs(targetHover - uniforms.uHover.value) < 0.004 && targetHover === 0;
+        if (!settled) {
+          rafId = requestAnimationFrame(renderFrame);
+        } else {
+          uniforms.uHover.value = 0;
+          renderer.render(scene, camera);
+          isAnimating = false;
+        }
+      };
+
+      const startLoop = () => {
+        if (!isAnimating && !disposed) {
+          isAnimating = true;
+          rafId = requestAnimationFrame(renderFrame);
+        }
+      };
+
       const onEnter = () => {
         targetHover = 1;
+        startLoop();
       };
       const onLeave = () => {
         targetHover = 0;
+        startLoop();
       };
       container.addEventListener("mouseenter", onEnter);
       container.addEventListener("mouseleave", onLeave);
@@ -115,29 +146,23 @@ export const ThreePlaceImage: React.FC<ThreePlaceImageProps> = ({
         const h = container.clientHeight || 288;
         renderer.setSize(w, h);
         uniforms.uAspect.value = w / h;
+        if (uniforms.uTexture.value) {
+          renderer.render(scene, camera);
+        }
       };
       window.addEventListener("resize", onResize);
 
       loader.load(
         src,
         (texture) => {
-          if (disposed) {
+          if (disposed || !renderer) {
             texture.dispose();
             return;
           }
           texture.colorSpace = THREE.SRGBColorSpace;
           texture.minFilter = THREE.LinearFilter;
           uniforms.uTexture.value = texture;
-
-          const start = performance.now();
-          const animate = (now: number) => {
-            if (disposed || !renderer) return;
-            uniforms.uTime.value = (now - start) * 0.001;
-            uniforms.uHover.value += (targetHover - uniforms.uHover.value) * 0.08;
-            renderer.render(scene, camera);
-            rafId = requestAnimationFrame(animate);
-          };
-          rafId = requestAnimationFrame(animate);
+          renderer.render(scene, camera);
         },
         undefined,
         () => {
