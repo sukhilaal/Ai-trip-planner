@@ -94,7 +94,7 @@ export const LandingPage: React.FC = () => {
   const [openMenu, setOpenMenu] = useState<"dates" | "travelers" | null>(null);
   const barRef = useRef<HTMLFormElement | null>(null);
   const stepsSectionRef = useRef<HTMLDivElement | null>(null);
-  const stepsInView = useInView(stepsSectionRef, { once: true, amount: 0.1 });
+  const stepsInView = useInView(stepsSectionRef, { once: false, amount: 0.15 });
 
   useEffect(() => {
     const onOutside = (e: MouseEvent) => {
@@ -401,7 +401,7 @@ export const LandingPage: React.FC = () => {
           </motion.div>
 
           {/* Logo-style straight-flying plane + undulating hot-air waves revealing all 3 glass pills */}
-          <div ref={stepsSectionRef} className="relative mt-14 overflow-x-clip py-2">
+          <div ref={stepsSectionRef} className="relative mt-14 overflow-x-clip py-6">
             {/* Plane + animated wave exhaust sweeping across & revealing the pills */}
             <motion.div
               className="pointer-events-none absolute left-0 top-1/2 z-20 hidden -translate-y-1/2 md:block"
@@ -498,7 +498,7 @@ export const LandingPage: React.FC = () => {
             <span className="btn-red-beam shrink-0">
               <Link
                 to="/guides"
-                className="inline-flex h-10 items-center bg-white px-6 text-sm font-bold text-[#0E4D52]"
+                className="inline-flex h-11 items-center rounded-full bg-[#0E4D52] px-7 font-display text-xl tracking-wide !text-white transition hover:bg-[#15686F]"
               >
                 Discover More
               </Link>
