@@ -214,9 +214,10 @@ export const RunwaySplash: React.FC<RunwaySplashProps> = ({ onFinish }) => {
             </motion.div>
           </div>
 
-          {/* Water-filled capsule with typing effect credit */}
+          {/* Water-filled capsule with layered depth: back wave → text → translucent front wave */}
           <div className="relative mt-9 h-14 w-full max-w-md overflow-hidden rounded-full border border-white/30 bg-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.35)]">
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] overflow-hidden">
+            {/* Back water layer */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[62%] overflow-hidden">
               <svg
                 viewBox="0 0 240 40"
                 className="water-wave-track h-full w-[200%]"
@@ -228,20 +229,9 @@ export const RunwaySplash: React.FC<RunwaySplashProps> = ({ onFinish }) => {
                 />
               </svg>
             </div>
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] overflow-hidden">
-              <svg
-                viewBox="0 0 240 40"
-                className="water-wave-track-slow h-full w-[200%]"
-                preserveAspectRatio="none"
-              >
-                <path
-                  d="M0 18 Q30 6 60 18 T120 18 T180 18 T240 18 V40 H0 Z"
-                  fill="rgba(242, 102, 73, 0.35)"
-                />
-              </svg>
-            </div>
+            {/* Typed credit text sitting inside the water */}
             <div className="relative z-10 flex h-full items-center justify-center px-6">
-              <span className="font-hand text-base tracking-wide text-white drop-shadow sm:text-lg">
+              <span className="font-hand text-base tracking-wide text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)] sm:text-lg">
                 {typed}
                 <motion.span
                   animate={{ opacity: [1, 0, 1] }}
@@ -249,6 +239,19 @@ export const RunwaySplash: React.FC<RunwaySplashProps> = ({ onFinish }) => {
                   className="ml-0.5 inline-block h-4 w-[2px] bg-[#FDE68A] align-middle"
                 />
               </span>
+            </div>
+            {/* Translucent front water wave overlapping lower edge of text for true depth */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[40%] overflow-hidden">
+              <svg
+                viewBox="0 0 240 40"
+                className="water-wave-track-slow h-full w-[200%]"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M0 18 Q30 6 60 18 T120 18 T180 18 T240 18 V40 H0 Z"
+                  fill="rgba(242, 102, 73, 0.28)"
+                />
+              </svg>
             </div>
           </div>
         </motion.div>
