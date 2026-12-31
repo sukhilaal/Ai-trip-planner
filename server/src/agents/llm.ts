@@ -13,7 +13,7 @@ export const createGeminiModel = (temperature = 0.4): ChatGoogleGenerativeAI => 
 
   return new ChatGoogleGenerativeAI({
     apiKey: env.GEMINI_API_KEY,
-    model: env.GEMINI_MODEL || "gemini-2.5-flash",
+    model: env.GEMINI_MODEL || "gemini-3.5-flash-lite",
     temperature,
     maxOutputTokens: 8192,
   });
